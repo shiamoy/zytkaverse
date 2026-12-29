@@ -127,6 +127,15 @@ header>.brand{position:static!important;order:2!important;margin:0 0 0 auto!impo
 .brand{font-weight:900!important;text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9),0 0 18px rgba(232,189,112,.55),0 0 26px rgba(232,189,112,.55)!important}
 .brand span{font-weight:900!important;text-shadow:inherit!important}
 </style>
+<style id="unified-mobile-page-width">
+html,body{max-width:100%;overflow-x:hidden!important}
+main{box-sizing:border-box!important;width:min(1120px,calc(100% - 32px))!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+.banner,.panel{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+@media(max-width:600px){
+ main{width:calc(100% - 32px)!important}
+ .banner,.panel{width:100%!important}
+}
+</style>
 </head><body><main><header><a class="brand" href="/">ZYTKA<span>VERSE</span></a><div class="header-actions"><a class="back" href="/">← Home</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div></header><div class="menu-backdrop" id="menu-backdrop"></div><nav class="menu-panel" id="site-menu" aria-label="Main navigation"><button class="menu-close" id="menu-close" type="button" aria-label="Close navigation menu">×</button><a href="/">Home</a><a href="/oh/updates/">Once Human · News</a><a href="/oh/codes/">Once Human · Codes</a><a href="/wwm/updates/">Where Winds Meet · News</a><a href="/wwm/codes/">Where Winds Meet · Codes</a><a href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">Support ZYTKA ↗</a></nav><section class="banner"><div><small>GAME INFORMATION HUB</small><h1>WHERE WINDS MEET ⚔️</h1><p>News &amp; Updates · Redeem Codes</p></div></section><nav class="back-row game-tabs"><a href="/wwm/updates/">NEWS &amp; UPDATE</a><a class="secondary active" href="/wwm/codes/">REDEEM CODE</a></nav><section class="panel" id="codes-panel"><h2>REDEEM CODES</h2><p class="muted">Search the current code list and copy a code with one click.</p><div class="toolbar"><input id="search" class="search" type="search" placeholder="Search redeem codes…"><select id="status" class="filter"><option value="all">All statuses</option><option value="active">Active</option><option value="expired">Expired</option></select></div><p class="muted" id="count">Loading codes…</p><button id="reset-copied" class="reset-copied" type="button">Reset copied marks</button><div class="list" id="codes"></div></section>
 <section class="panel community-panel" id="community">
 <h2>CODE REPORTS</h2><p class="muted">Sign in to report a code's status or leave a comment. Community reports never automatically change the official code status.</p>
