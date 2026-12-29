@@ -111,6 +111,34 @@ def extract_candidates(text):
     return sorted(candidates)
 
 
+def extract_kupon_oncehuman(html):
+    """Extract only codes in Kupon's Global Active codes section.
+
+    The page labels each redeemable code with a following Copy control.
+    Unconfirmed and Korea-only sections are intentionally excluded.
+    """
+    text = extract_text(html)
+    active = re.search(
+        r"Active codes(.*?)Unconfirmed codes",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not active:
+        return [], "Kupon Global Active codes section not detected"
+
+    candidates = set()
+    for match in re.finditer(
+        r"\\b([A-Z0-9]{6,20})\\s+Copy\\b",
+        active.group(1),
+        re.IGNORECASE,
+    ):
+        code = match.group(1).upper()
+        if CODE_PATTERN.fullmatch(code):
+            candidates.add(code)
+
+    return sorted(candidates), "Kupon Global Active codes section (official-page checked label)"
+
+
 def extract_wwm_tracker(html):
     """Extract codes from the newest date entry in WWM JavaScript data."""
 
@@ -206,6 +234,8 @@ def main():
 
             if is_wwm_tracker(source):
                 candidates, detail = extract_wwm_tracker(html)
+            elif "kupon.kr/en/games/once-human" in source.get("url", "").lower():
+                candidates, detail = extract_kupon_oncehuman(html)
             else:
                 text = extract_text(html)
                 candidates = extract_candidates(text)
