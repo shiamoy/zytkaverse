@@ -144,6 +144,20 @@ main{box-sizing:border-box!important;width:min(1120px,calc(100% - 32px))!importa
 .brand span{color:#ff91a2!important;text-shadow:0 0 3px rgba(20,8,12,.22),0 0 8px rgba(239,71,111,.25)!important;font-weight:900!important}
 </style>
 
+<style id="themed-scroll-header">
+main>header{
+ position:sticky!important;top:0!important;z-index:2000!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border-bottom:1px solid #ef476f!important;
+ transition:background .22s ease,backdrop-filter .22s ease,box-shadow .22s ease!important;
+}
+main>header .brand{font-weight:900!important;color:#ff91a2!important;
+ text-shadow:0 2px 5px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.95),0 0 18px #ef476f,0 0 28px #ef476f!important}
+main>header .brand span{color:#ff91a2!important;font-weight:900!important;text-shadow:inherit!important}
+main>header.is-scrolled{background:rgba(7,19,27,.84)!important;backdrop-filter:blur(14px) saturate(140%)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important;box-shadow:0 5px 18px rgba(0,0,0,.24)!important}
+@media(max-width:600px){main>header{top:0!important}}
+</style>
 </head>
 <body><main>
 <header><a class="brand" href="/">ZYTKA<span>VERSE</span></a><div class="header-actions"><a class="back" href="/">← Home</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div></header><div class="menu-backdrop" id="menu-backdrop"></div><nav class="menu-panel" id="site-menu" aria-label="Main navigation"><button class="menu-close" id="menu-close" type="button" aria-label="Close navigation menu">×</button><a href="/">Home</a><a href="/oh/updates/">Once Human · News</a><a href="/oh/codes/">Once Human · Codes</a><a href="/wwm/updates/">Where Winds Meet · News</a><a href="/wwm/codes/">Where Winds Meet · Codes</a><a href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">Support ZYTKA ↗</a></nav>
