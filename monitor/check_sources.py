@@ -129,7 +129,7 @@ def extract_wwm_tracker(html):
 
         for value_match in QUOTED_VALUE_PATTERN.finditer(raw_codes):
             value = unescape(value_match.group(1))
-            code = value.split("|", 1)[0].strip().upper()
+            code = re.split(r"[｜|]", value, maxsplit=1)[0].strip().upper()
 
             if CODE_PATTERN.fullmatch(code):
                 codes.add(code)
