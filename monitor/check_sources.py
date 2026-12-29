@@ -73,32 +73,25 @@ def extract_text(html):
 
 
 def extract_candidates(text):
-    """Find code-like strings near redeem-code related keywords."""
+    """Extract candidates only when explicitly labelled as redeem codes."""
+
+    patterns = [
+        r'(?:redeem(?:ption)?\s+code|gift\s+code|coupon\s+code|code)'
+        r'\s*(?:is|:|：|=|-)?\s*["\']?'
+        r'([A-Z0-9][A-Z0-9-]{5,19})',
+
+        r'(?:兑换码|礼包码)\s*[:：]?\s*'
+        r'([A-Z0-9][A-Z0-9-]{5,19})',
+    ]
+
     candidates = set()
-    lower_text = text.lower()
 
-    for keyword in KEYWORDS:
-        start = 0
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, re.IGNORECASE):
+            code = match.group(1).upper().strip("-")
 
-        while True:
-            position = lower_text.find(keyword, start)
-            if position == -1:
-                break
-
-            # Inspect text around the keyword.
-            section = text[position:position + 350]
-
-            for match in CODE_PATTERN.findall(section.upper()):
-                # Avoid obvious years and very short numeric-only strings.
-                if match.isdigit():
-                    continue
-
-                if not any(char.isalpha() for char in match):
-                    continue
-
-                candidates.add(match)
-
-            start = position + len(keyword)
+            if any(char.isalpha() for char in code):
+                candidates.add(code)
 
     return sorted(candidates)
 
