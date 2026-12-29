@@ -72,4 +72,17 @@ function render(){
 }
 render();
 </script>
-</body></html>
+<style id="zytka-donate-popup-style">
+#zytka-donate-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,12,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#zytka-donate-overlay.is-visible{display:flex}
+#zytka-donate-dialog{position:relative;width:min(420px,100%);padding:28px 24px 24px;text-align:center;color:#fff;background:linear-gradient(145deg,rgba(20,31,43,.97),rgba(18,20,34,.97));border:1px solid rgba(69,221,255,.7);border-radius:20px;box-shadow:0 22px 80px rgba(0,0,0,.48)}
+#zytka-donate-dialog h2{margin:0 28px 10px;font:700 1.25rem Orbitron,Inter,sans-serif}
+#zytka-donate-dialog p{margin:0 0 20px;color:#c5d0d8;font:400 .92rem/1.6 Inter,Arial,sans-serif}
+#zytka-donate-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:21px;cursor:pointer}
+#zytka-donate-action{display:inline-block;padding:12px 22px;border-radius:10px;background:linear-gradient(100deg,#d65de8,#45ddff);color:#101522;text-decoration:none;font:800 .9rem Inter,Arial,sans-serif}
+#zytka-donate-later{display:block;margin:13px auto 0;border:0;background:transparent;color:#aebbc7;font:600 .78rem Inter,Arial,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#zytka-donate-dialog{animation:zytkaDonateIn .25s ease-out}@keyframes zytkaDonateIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}}
+</style><div id="zytka-donate-overlay" aria-hidden="true"><section id="zytka-donate-dialog" role="dialog" aria-modal="true" aria-labelledby="zytka-donate-title"><button id="zytka-donate-close" type="button" aria-label="Close">×</button><h2 id="zytka-donate-title">Enjoying ZYTKAVERSE?</h2><p>If this site helps you stay updated, you can support its development. Every little bit is appreciated.</p><a id="zytka-donate-action" href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">♥ Support ZYTKA</a><button id="zytka-donate-later" type="button">Maybe later</button></section></div>
+<script>
+(()=>{const key='zytkaverse_donate_popup_shown';if(sessionStorage.getItem(key))return;window.setTimeout(()=>{if(sessionStorage.getItem(key))return;const overlay=document.getElementById('zytka-donate-overlay');if(!overlay)return;sessionStorage.setItem(key,'1');overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');document.getElementById('zytka-donate-close').focus();const close=()=>{overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true')};document.getElementById('zytka-donate-close').addEventListener('click',close);document.getElementById('zytka-donate-later').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))close()})},25000)})();
+</script></body></html>
