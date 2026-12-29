@@ -3,6 +3,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */3 * * *'
+  push:
+    paths:
+      - 'monitor/check_sources.py'
+      - 'monitor/sources.json'
+      - '.github/workflows/check-code-sources.yml'
 permissions:
   contents: write
 jobs:
