@@ -52,5 +52,8 @@ window.visibleCodes=combined;
 }
 function copyCode(i){let c=window.visibleCodes?.[i]?.code;if(!c)return;navigator.clipboard.writeText(c).then(()=>{let copied=getCopied();copied.add(c.toLowerCase());saveCopied(copied);renderCodes()}).catch(()=>alert('Copy is not available in this browser.'))}
 function resetCopied(){try{localStorage.removeItem(copiedKey(game))}catch{}renderCodes();const b=document.querySelector('.reset-copied');if(b){const old=b.textContent;b.textContent='Reset complete';setTimeout(()=>b.textContent=old,1400)}}
-function closeDonatePopup(){document.getElementById('donatePopup')?.classList.remove('show')}\ntry{if(!localStorage.getItem('zytkaverse-donate-popup-shown')){setTimeout(()=>{const p=document.getElementById('donatePopup');if(p){p.classList.add('show');try{localStorage.setItem('zytkaverse-donate-popup-shown','1')}catch{}}},5000)}}catch{}\ndocument.getElementById('donatePopup')?.addEventListener('click',e=>{if(e.target.id==='donatePopup')closeDonatePopup()});\nfunction escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function closeDonatePopup(){document.getElementById('donatePopup')?.classList.remove('show')}
+try{if(!localStorage.getItem('zytkaverse-donate-popup-shown')){setTimeout(()=>{const p=document.getElementById('donatePopup');if(p){p.classList.add('show');try{localStorage.setItem('zytkaverse-donate-popup-shown','1')}catch{}}},5000)}}catch{}
+document.getElementById('donatePopup')?.addEventListener('click',e=>{if(e.target.id==='donatePopup')closeDonatePopup()});
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script></body></html>
