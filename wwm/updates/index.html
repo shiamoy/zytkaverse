@@ -56,6 +56,31 @@ footer>div{margin:0!important;text-align:center!important;line-height:1.5!import
  footer .social-link{padding:8px 10px!important}
 }
 </style>
+
+<style id="zytka-final-layout-adjustments">
+/* Hamburger belongs on the homepage only. */
+header .menu-toggle{display:none!important}
+header .header-actions{left:auto!important;right:0!important;justify-content:flex-end!important}
+header .back{display:inline-flex!important}
+.menu-backdrop,.menu-panel{display:none!important}
+footer{box-sizing:border-box!important;clear:both!important;width:100%!important;max-width:100%!important;margin:32px auto 0!important;padding:22px 16px 30px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:13px!important;text-align:center!important;border-top:1px solid rgba(255,255,255,.16)!important;color:inherit!important}
+footer .social-nav{width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin:0!important;padding:0!important}
+footer .social-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:9px 12px!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:9px!important;background:rgba(12,15,22,.58)!important;color:#f1d18c!important;text-decoration:none!important;font-size:.78rem!important;font-weight:650!important;line-height:1.2!important;white-space:nowrap!important}
+footer .social-link:hover{background:rgba(255,255,255,.12)!important;text-decoration:none!important}
+footer .social-link svg{width:16px!important;height:16px!important;flex:0 0 16px!important;fill:currentColor!important}
+footer .donate{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important;text-decoration:none!important}
+footer>div{margin:0!important;text-align:center!important;line-height:1.5!important}
+@media(max-width:600px){
+ .banner h1{display:block!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow:visible!important;letter-spacing:-.045em!important;font-size:clamp(1rem,5.7vw,2.1rem)!important;line-height:1.15!important}
+ .banner h1{transform-origin:left center}
+ footer{margin-top:25px!important;padding:20px 10px 24px!important;gap:11px!important}
+ footer .social-nav{gap:7px!important}
+ footer .social-link{padding:8px 9px!important;font-size:.72rem!important}
+}
+@media(min-width:601px) and (max-width:900px){
+ .banner h1{white-space:nowrap!important;font-size:clamp(2rem,5.5vw,3rem)!important;letter-spacing:-.04em!important}
+}
+</style>
 </head><body><main>
 <header><a class="brand" href="/">ZYTKA<span>VERSE</span></a><div class="header-actions"><a class="back" href="/">← Home</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div></header><div class="menu-backdrop" id="menu-backdrop"></div><nav class="menu-panel" id="site-menu" aria-label="Main navigation"><button class="menu-close" id="menu-close" type="button" aria-label="Close navigation menu">×</button><a href="/">Home</a><a href="/oh/updates/">Once Human · News</a><a href="/oh/codes/">Once Human · Codes</a><a href="/wwm/updates/">Where Winds Meet · News</a><a href="/wwm/codes/">Where Winds Meet · Codes</a><a href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">Support ZYTKA ↗</a></nav>
 <section class="banner"><div><small>GAME INFORMATION HUB</small><h1>WHERE WINDS MEET ⚔️</h1><p>News &amp; Updates · Redeem Codes</p></div></section>
