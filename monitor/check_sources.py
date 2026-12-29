@@ -20,7 +20,7 @@ HEADERS = {
 }
 
 CODE_PATTERN = re.compile(
-    r"(?=[A-Z0-9-]{6,20}\Z)(?=.*[A-Z])(?=.*\d)[A-Z0-9-]+",
+    r"(?=[A-Z0-9-]{6,20}\Z)(?=.*[A-Z])[A-Z0-9-]+",
     re.IGNORECASE,
 )
 
