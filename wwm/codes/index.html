@@ -139,19 +139,22 @@ main{box-sizing:border-box!important;width:min(1120px,calc(100% - 32px))!importa
 <style id="wwm-brand-gold-brighter">
 .brand span{color:#e8bd70!important;text-shadow:inherit!important;font-weight:900!important}
 </style>
-<style id="themed-scroll-header">
+
+<style id="header-fixed-scroll-behavior-v2">
+main{padding-top:72px!important}
 main>header{
- position:sticky!important;top:0!important;z-index:2000!important;
- display:flex!important;align-items:center!important;justify-content:space-between!important;
+ position:fixed!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;
+ width:min(1120px,calc(100% - 32px))!important;box-sizing:border-box!important;
+ z-index:2000!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
  background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
  border-bottom:1px solid #e8bd70!important;
  transition:background .22s ease,backdrop-filter .22s ease,box-shadow .22s ease!important;
 }
-main>header .brand{font-weight:900!important;color:#e8bd70!important;
+main>header .brand{font-weight:900!important;color:#fff!important;
  text-shadow:0 2px 5px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.95),0 0 18px #e8bd70,0 0 28px #e8bd70!important}
-main>header .brand span{color:#e8bd70!important;font-weight:900!important;text-shadow:inherit!important}
+main>header .brand span{color:#e8bd70!important;font-weight:900!important;text-shadow:0 2px 5px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.95),0 0 18px #e8bd70,0 0 28px #e8bd70!important}
 main>header.is-scrolled{background:rgba(24,20,14,.84)!important;backdrop-filter:blur(14px) saturate(140%)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important;box-shadow:0 5px 18px rgba(0,0,0,.24)!important}
-@media(max-width:600px){main>header{top:0!important}}
+@media(max-width:600px){main{padding-top:68px!important}main>header{width:calc(100% - 22px)!important}}
 </style>
 </head><body><main><header><a class="brand" href="/">ZYTKA<span>VERSE</span></a><div class="header-actions"><a class="back" href="/">← Home</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div></header><div class="menu-backdrop" id="menu-backdrop"></div><nav class="menu-panel" id="site-menu" aria-label="Main navigation"><button class="menu-close" id="menu-close" type="button" aria-label="Close navigation menu">×</button><a href="/">Home</a><a href="/oh/updates/">Once Human · News</a><a href="/oh/codes/">Once Human · Codes</a><a href="/wwm/updates/">Where Winds Meet · News</a><a href="/wwm/codes/">Where Winds Meet · Codes</a><a href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">Support ZYTKA ↗</a></nav><section class="banner"><div><small>GAME INFORMATION HUB</small><h1>WHERE WINDS MEET ⚔️</h1><p>News &amp; Updates · Redeem Codes</p></div></section><nav class="back-row game-tabs"><a href="/wwm/updates/">NEWS &amp; UPDATE</a><a class="secondary active" href="/wwm/codes/">REDEEM CODE</a></nav><section class="panel" id="codes-panel"><h2>REDEEM CODES</h2><p class="muted">Search the current code list and copy a code with one click.</p><div class="toolbar"><input id="search" class="search" type="search" placeholder="Search redeem codes…"><select id="status" class="filter"><option value="all">All statuses</option><option value="active">Active</option><option value="expired">Expired</option></select></div><p class="muted" id="count">Loading codes…</p><button id="reset-copied" class="reset-copied" type="button">Reset copied marks</button><div class="list" id="codes"></div></section>
 <section class="panel community-panel" id="community">
@@ -189,4 +192,7 @@ let data=[];const key='zytkaverse-copied-wwm';function done(){try{return new Set
 </style><div id="zytka-donate-overlay" aria-hidden="true"><section id="zytka-donate-dialog" role="dialog" aria-modal="true" aria-labelledby="zytka-donate-title"><button id="zytka-donate-close" type="button" aria-label="Close">×</button><h2 id="zytka-donate-title">Enjoying ZYTKAVERSE?</h2><p>If this site helps you stay updated, you can support its development. Every little bit is appreciated.</p><a id="zytka-donate-action" href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">♥ Support ZYTKA</a><button id="zytka-donate-later" type="button">Maybe later</button></section></div>
 <script>
 (()=>{(()=>{const key='zytkaverse_donate_last_shown';const interval=60*60*1000;const overlay=document.getElementById('zytka-donate-overlay');if(!overlay)return;const closeBtn=document.getElementById('zytka-donate-close');const laterBtn=document.getElementById('zytka-donate-later');let timer=null;let visible=false;const close=()=>{if(!visible)return;visible=false;overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');schedule()};const show=()=>{visible=true;localStorage.setItem(key,String(Date.now()));overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');if(closeBtn)closeBtn.focus();timer=window.setTimeout(show,interval)};const schedule=()=>{if(timer)clearTimeout(timer);const last=Number(localStorage.getItem(key)||0);const wait=last?Math.max(0,interval-(Date.now()-last)):25000;timer=window.setTimeout(show,wait)};if(closeBtn)closeBtn.addEventListener('click',close);if(laterBtn)laterBtn.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&visible)close()});schedule()})();
+</script>
+<script id="header-fixed-scroll-behavior-v2-script">
+(()=>{const h=document.querySelector('main>header');if(!h)return;const update=()=>h.classList.toggle('is-scrolled',(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop)>8);update();window.addEventListener('scroll',update,{passive:true});})();
 </script>
