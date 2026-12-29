@@ -83,6 +83,69 @@
       "expires": "Not specified",
       "checked": "2026-12-29",
       "source": "RaidRig Dec 28 active list"
+    },
+    {
+      "code": "AZZEL83123",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "youbangkr11",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "yubaekkr11",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "CONSOLEJP01",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "CONSOLEKR01",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "OHS5JP1119",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "OHS5KR1119",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "JOINCUSTOM",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
+    },
+    {
+      "code": "CXDTH7DWJC",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "AZZEL83"
     }
   ],
   "wwm": [
