@@ -16,11 +16,11 @@ STATE = os.path.join(ROOT, "monitor", "source_state.json")
 OUT = os.path.join(ROOT, "monitor", "check_log.json")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/4.0"
+    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/5.0"
 }
 
 CODE_PATTERN = re.compile(
-    r"(?=[A-Z0-9-]{6,20}\b)(?=.*[A-Z])(?=.*\d)[A-Z0-9-]+",
+    r"(?=[A-Z0-9-]{6,20}\Z)(?=.*[A-Z])(?=.*\d)[A-Z0-9-]+",
     re.IGNORECASE,
 )
 
@@ -37,21 +37,14 @@ CHINESE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-MONTHS = (
-    r"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|"
-    r"May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
-    r"Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?"
+# Matches the WWM tracker's JavaScript date/code data.
+WWM_DATA_PATTERN = re.compile(
+    r"""date\s*:\s*["'](\d{1,2}/\d{1,2})["']\s*,\s*
+        codes\s*:\s*\[([^\]]*)\]""",
+    re.IGNORECASE | re.VERBOSE | re.DOTALL,
 )
 
-DATE_PATTERN = re.compile(
-    rf"\b(?:{MONTHS})\s+\d{{1,2}}(?:,\s*\d{{4}})?\b",
-    re.IGNORECASE,
-)
-
-COPY_CODE_PATTERN = re.compile(
-    r"\b([A-Z0-9][A-Z0-9-]{5,19})\s*Copy\b",
-    re.IGNORECASE,
-)
+QUOTED_VALUE_PATTERN = re.compile(r"""["']([^"']+)["']""")
 
 
 class TextExtractor(HTMLParser):
@@ -118,62 +111,48 @@ def extract_candidates(text):
     return sorted(candidates)
 
 
-def extract_wwm_tracker(text):
-    """Read codes from the newest dated section of the WWM tracker."""
+def extract_wwm_tracker(html):
+    """Extract codes from the newest date entry in WWM JavaScript data."""
 
-    dates = list(DATE_PATTERN.finditer(text))
+    entries = []
 
-    if not dates:
-        return [], "No date sections detected"
+    for match in WWM_DATA_PATTERN.finditer(html):
+        date_text = match.group(1)
+        raw_codes = match.group(2)
 
-    # Each date starts a section. Select the latest date.
-    sections = []
+        month, day = map(int, date_text.split("/"))
 
-    for index, match in enumerate(dates):
-        start = match.end()
-        end = (
-            dates[index + 1].start()
-            if index + 1 < len(dates)
-            else len(text)
-        )
+        if not (1 <= month <= 12 and 1 <= day <= 31):
+            continue
 
-        date_text = match.group(0)
-        sections.append((date_text, text[start:end]))
+        codes = set()
 
-    latest_date, latest_section = sections[0]
+        for value_match in QUOTED_VALUE_PATTERN.finditer(raw_codes):
+            value = unescape(value_match.group(1))
+            code = value.split("|", 1)[0].strip().upper()
 
-    for date_text, section in sections[1:]:
-        try:
-            current = datetime.strptime(
-                date_text.replace(",", ""), "%b %d %Y"
-            )
-            previous = datetime.strptime(
-                latest_date.replace(",", ""), "%b %d %Y"
-            )
-        except ValueError:
-            try:
-                current = datetime.strptime(
-                    date_text.replace(",", ""), "%B %d %Y"
-                )
-                previous = datetime.strptime(
-                    latest_date.replace(",", ""), "%B %d %Y"
-                )
-            except ValueError:
-                current = None
-                previous = None
+            if CODE_PATTERN.fullmatch(code):
+                codes.add(code)
 
-        if current and previous and current > previous:
-            latest_date, latest_section = date_text, section
+        if codes:
+            entries.append({
+                "date": date_text,
+                "month": month,
+                "day": day,
+                "codes": codes,
+            })
 
-    candidates = set()
+    if not entries:
+        return [], "No WWM JavaScript date/code entries detected"
 
-    for match in COPY_CODE_PATTERN.finditer(latest_section):
-        code = match.group(1).upper().strip("-")
+    latest = max(
+        entries,
+        key=lambda entry: (entry["month"], entry["day"])
+    )
 
-        if CODE_PATTERN.fullmatch(code):
-            candidates.add(code)
-
-    return sorted(candidates), f"Latest detected section: {latest_date}"
+    return sorted(latest["codes"]), (
+        f"Latest detected tracker entry: {latest['date']}"
+    )
 
 
 def is_wwm_tracker(source):
@@ -216,18 +195,19 @@ def main():
 
         try:
             html = fetch(source["url"])
-            text = extract_text(html)
 
+            # Hash the complete page, including JavaScript data.
             digest = hashlib.sha256(
-                text.encode("utf-8")
+                html.encode("utf-8")
             ).hexdigest()
 
             old = state.get(source["url"], {})
             changed = old.get("content_hash") != digest
 
             if is_wwm_tracker(source):
-                candidates, detail = extract_wwm_tracker(text)
+                candidates, detail = extract_wwm_tracker(html)
             else:
+                text = extract_text(html)
                 candidates = extract_candidates(text)
                 detail = "Explicit code-label detection"
 
