@@ -57,7 +57,7 @@ $("community-comment-send").addEventListener("click",comment);
 document.querySelectorAll("[data-feedback]").forEach(b=>b.addEventListener("click",()=>feedback(b.dataset.feedback)));
 $("community-signout").addEventListener("click",async()=>{await supabase.auth.signOut();message("Signed out.");});
 supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
-fetch("../codes.json").then(r=>r.json()).then(d=>{
+fetch("/codes.json").then(r=>r.json()).then(d=>{
  const list=d[game]||[];
  $("community-code").innerHTML=list.length?list.map(x=>'<option value="'+esc(x.code)+'">'+esc(x.code)+'</option>').join(""):'<option value="">No codes listed</option>';
  load();
