@@ -1,4 +1,27 @@
+
 {
-  "oh": [],
+  "oh": [
+    {
+      "code": "2026SFOH",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "Kupon - official verified"
+    },
+    {
+      "code": "OH25XMAS",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "Kupon - official verified"
+    },
+    {
+      "code": "CONSOLEDEV",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-29",
+      "source": "Kupon - official verified"
+    }
+  ],
   "wwm": []
 }
