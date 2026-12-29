@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T14:06:34.577849+00:00",
+  "checked_at": "2026-12-29T15:06:47.874403+00:00",
   "sources": [
     {
       "game": "wwm",
@@ -7,13 +7,18 @@
       "url": "https://raellen.github.io/wherewindsmeet-coupon/",
       "role": "community_tracker",
       "auto_publish": false,
-      "checked_at": "2026-12-29T14:06:31.390797+00:00",
+      "checked_at": "2026-12-29T15:06:44.923883+00:00",
       "result": "ok",
-      "candidate_codes": [],
-      "content_hash": "36a1daae04fcaee474be35fba1229b7299c74874895ccb361ab74704d4cdee26",
+      "candidate_codes": [
+        "AWR4A3KT6M",
+        "DYDXD33M48",
+        "SCJP4PKCKF",
+        "TDYPY8EH7J"
+      ],
+      "content_hash": "220328a0e7216d581639ae2a99c782c09ab357addb98c6be7ac0fb9289dbf36e",
       "changed": true,
       "candidate_status": "unverified",
-      "note": "No date sections detected. Candidates are not verified. Manual verification is required. Nothing is automatically published."
+      "note": "Latest detected tracker entry: 12/29. Candidates are not verified. Manual verification is required. Nothing is automatically published."
     },
     {
       "game": "wwm",
@@ -21,12 +26,12 @@
       "url": "https://wherewindsmeet.org/guides/codes",
       "role": "community_code_guide",
       "auto_publish": false,
-      "checked_at": "2026-12-29T14:06:31.642192+00:00",
+      "checked_at": "2026-12-29T15:06:45.168002+00:00",
       "result": "ok",
       "candidate_codes": [
         "1113HUTUOGO"
       ],
-      "content_hash": "a568bfa13532d3d96f12e1fd58d26fdd1bb174215931ac486f73fadda36f4054",
+      "content_hash": "ba031d094f60d1d7a6dc4891638c2d29b22901e8c76f391744464b720a215e50",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published."
@@ -37,10 +42,10 @@
       "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
       "role": "official_announcement",
       "auto_publish": false,
-      "checked_at": "2026-12-29T14:06:31.833853+00:00",
+      "checked_at": "2026-12-29T15:06:45.281373+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "d07d0a9e3646919cf3888604c952ccd7a35fd94f7142eecd29d809e1b155f6d2",
+      "content_hash": "99899215d42875ef54e49865203901b4c3da81486a526c5b0a0feea55045bb8e",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published."
@@ -51,10 +56,10 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": false,
-      "checked_at": "2026-12-29T14:06:32.524713+00:00",
+      "checked_at": "2026-12-29T15:06:45.915319+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "3b3640a00d33ad99b6462b64795568bfe80d44c033475a0d711d79e92c2f0aaf",
+      "content_hash": "c2ca4c462de9352a8f91a8b5fad98e42057ae0943796c2f88d006ce3415a358a",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published."
