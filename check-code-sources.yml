@@ -1,0 +1,24 @@
+name: Check redeem-code sources
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check configured sources
+        run: python monitor/check_sources.py
+      - name: Save source check state
+        run: |
+          git config user.name 'zytkaverse-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add monitor/source_state.json monitor/check_log.json
+          git diff --cached --quiet || git commit -m 'chore: update redeem source checks'
+          git push
