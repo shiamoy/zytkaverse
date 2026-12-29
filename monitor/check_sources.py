@@ -16,21 +16,27 @@ STATE = os.path.join(ROOT, "monitor", "source_state.json")
 OUT = os.path.join(ROOT, "monitor", "check_log.json")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/2.0"
+    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/3.0"
 }
 
-# Candidate format: uppercase letters and numbers, 6–20 characters.
-CODE_PATTERN = re.compile(r"\b[A-Z0-9]{6,20}\b")
+# Candidate codes: 6–20 characters, containing letters and numbers.
+CODE_PATTERN = re.compile(
+    r"(?=[A-Z0-9-]{6,20}\b)(?=.*[A-Z])(?=.*\d)[A-Z0-9-]+",
+    re.IGNORECASE,
+)
 
-KEYWORDS = (
-    "redeem code",
-    "redemption code",
-    "gift code",
-    "coupon code",
-    "code:",
-    "codes",
-    "兑换码",
-    "礼包码",
+# Require an explicit label and separator to avoid matching ordinary prose.
+LABEL_PATTERN = re.compile(
+    r"\b(?:redeem(?:ption)?\s+code|gift\s+code|coupon\s+code|code)"
+    r"\s*(?:is\s*|[:：=]\s*)"
+    r"['\"`]?([A-Z0-9][A-Z0-9-]{5,19})\b",
+    re.IGNORECASE,
+)
+
+CHINESE_PATTERN = re.compile(
+    r"(?:兑换码|礼包码)\s*[:：=]\s*"
+    r"['\"`]?([A-Z0-9][A-Z0-9-]{5,19})\b",
+    re.IGNORECASE,
 )
 
 
@@ -59,6 +65,7 @@ def now():
 
 def fetch(url):
     request = Request(url, headers=HEADERS)
+
     with urlopen(request, timeout=25) as response:
         raw = response.read(3_000_000)
         charset = response.headers.get_content_charset() or "utf-8"
@@ -73,24 +80,15 @@ def extract_text(html):
 
 
 def extract_candidates(text):
-    """Extract candidates only when explicitly labelled as redeem codes."""
-
-    patterns = [
-        r'(?:redeem(?:ption)?\s+code|gift\s+code|coupon\s+code|code)'
-        r'\s*(?:is|:|：|=|-)?\s*["\']?'
-        r'([A-Z0-9][A-Z0-9-]{5,19})',
-
-        r'(?:兑换码|礼包码)\s*[:：]?\s*'
-        r'([A-Z0-9][A-Z0-9-]{5,19})',
-    ]
+    """Extract code-like values following explicit redeem-code labels."""
 
     candidates = set()
 
-    for pattern in patterns:
-        for match in re.finditer(pattern, text, re.IGNORECASE):
+    for pattern in (LABEL_PATTERN, CHINESE_PATTERN):
+        for match in pattern.finditer(text):
             code = match.group(1).upper().strip("-")
 
-            if any(char.isalpha() for char in code):
+            if CODE_PATTERN.fullmatch(code):
                 candidates.add(code)
 
     return sorted(candidates)
@@ -144,7 +142,8 @@ def main():
                 "candidate_codes": candidates,
                 "candidate_status": "unverified",
                 "note": (
-                    "Candidates require manual verification. "
+                    "Candidates are pattern-matched only. "
+                    "Manual verification is required. "
                     "Nothing is automatically published."
                 ),
             })
