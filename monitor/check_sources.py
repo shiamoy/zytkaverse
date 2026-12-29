@@ -16,16 +16,14 @@ STATE = os.path.join(ROOT, "monitor", "source_state.json")
 OUT = os.path.join(ROOT, "monitor", "check_log.json")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/3.0"
+    "User-Agent": "Mozilla/5.0 ZYTKAVERSE-CodeMonitor/4.0"
 }
 
-# Candidate codes: 6–20 characters, containing letters and numbers.
 CODE_PATTERN = re.compile(
     r"(?=[A-Z0-9-]{6,20}\b)(?=.*[A-Z])(?=.*\d)[A-Z0-9-]+",
     re.IGNORECASE,
 )
 
-# Require an explicit label and separator to avoid matching ordinary prose.
 LABEL_PATTERN = re.compile(
     r"\b(?:redeem(?:ption)?\s+code|gift\s+code|coupon\s+code|code)"
     r"\s*(?:is\s*|[:：=]\s*)"
@@ -39,6 +37,22 @@ CHINESE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+MONTHS = (
+    r"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|"
+    r"May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+    r"Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?"
+)
+
+DATE_PATTERN = re.compile(
+    rf"\b(?:{MONTHS})\s+\d{{1,2}}(?:,\s*\d{{4}})?\b",
+    re.IGNORECASE,
+)
+
+COPY_CODE_PATTERN = re.compile(
+    r"\b([A-Z0-9][A-Z0-9-]{5,19})\s*Copy\b",
+    re.IGNORECASE,
+)
+
 
 class TextExtractor(HTMLParser):
     def __init__(self):
@@ -47,12 +61,24 @@ class TextExtractor(HTMLParser):
         self.skip_depth = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() in ("script", "style", "noscript", "svg"):
+        tag = tag.lower()
+
+        if tag in ("script", "style", "noscript", "svg"):
             self.skip_depth += 1
+        elif not self.skip_depth and tag in (
+            "br", "p", "div", "section", "article",
+            "h1", "h2", "h3", "h4", "li"
+        ):
+            self.parts.append("\n")
 
     def handle_endtag(self, tag):
         if tag.lower() in ("script", "style", "noscript", "svg"):
             self.skip_depth = max(0, self.skip_depth - 1)
+        elif not self.skip_depth and tag.lower() in (
+            "p", "div", "section", "article",
+            "h1", "h2", "h3", "h4", "li"
+        ):
+            self.parts.append("\n")
 
     def handle_data(self, data):
         if not self.skip_depth:
@@ -76,12 +102,10 @@ def fetch(url):
 def extract_text(html):
     parser = TextExtractor()
     parser.feed(html)
-    return " ".join(unescape(" ".join(parser.parts)).split())
+    return unescape(" ".join(parser.parts))
 
 
 def extract_candidates(text):
-    """Extract code-like values following explicit redeem-code labels."""
-
     candidates = set()
 
     for pattern in (LABEL_PATTERN, CHINESE_PATTERN):
@@ -92,6 +116,74 @@ def extract_candidates(text):
                 candidates.add(code)
 
     return sorted(candidates)
+
+
+def extract_wwm_tracker(text):
+    """Read codes from the newest dated section of the WWM tracker."""
+
+    dates = list(DATE_PATTERN.finditer(text))
+
+    if not dates:
+        return [], "No date sections detected"
+
+    # Each date starts a section. Select the latest date.
+    sections = []
+
+    for index, match in enumerate(dates):
+        start = match.end()
+        end = (
+            dates[index + 1].start()
+            if index + 1 < len(dates)
+            else len(text)
+        )
+
+        date_text = match.group(0)
+        sections.append((date_text, text[start:end]))
+
+    latest_date, latest_section = sections[0]
+
+    for date_text, section in sections[1:]:
+        try:
+            current = datetime.strptime(
+                date_text.replace(",", ""), "%b %d %Y"
+            )
+            previous = datetime.strptime(
+                latest_date.replace(",", ""), "%b %d %Y"
+            )
+        except ValueError:
+            try:
+                current = datetime.strptime(
+                    date_text.replace(",", ""), "%B %d %Y"
+                )
+                previous = datetime.strptime(
+                    latest_date.replace(",", ""), "%B %d %Y"
+                )
+            except ValueError:
+                current = None
+                previous = None
+
+        if current and previous and current > previous:
+            latest_date, latest_section = date_text, section
+
+    candidates = set()
+
+    for match in COPY_CODE_PATTERN.finditer(latest_section):
+        code = match.group(1).upper().strip("-")
+
+        if CODE_PATTERN.fullmatch(code):
+            candidates.add(code)
+
+    return sorted(candidates), f"Latest detected section: {latest_date}"
+
+
+def is_wwm_tracker(source):
+    url = source.get("url", "").lower()
+    name = source.get("name", "").lower()
+
+    return (
+        "raellen.github.io/wherewindsmeet-coupon" in url
+        or "wwm code tracker" in name
+    )
 
 
 def load_json(path, default):
@@ -133,7 +225,11 @@ def main():
             old = state.get(source["url"], {})
             changed = old.get("content_hash") != digest
 
-            candidates = extract_candidates(text)
+            if is_wwm_tracker(source):
+                candidates, detail = extract_wwm_tracker(text)
+            else:
+                candidates = extract_candidates(text)
+                detail = "Explicit code-label detection"
 
             row.update({
                 "result": "ok",
@@ -142,7 +238,7 @@ def main():
                 "candidate_codes": candidates,
                 "candidate_status": "unverified",
                 "note": (
-                    "Candidates are pattern-matched only. "
+                    f"{detail}. Candidates are not verified. "
                     "Manual verification is required. "
                     "Nothing is automatically published."
                 ),
