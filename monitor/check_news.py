@@ -117,7 +117,7 @@ def parse_game(game, listing_url):
             detail = fetch(url)
             meta_parser = MetaParser()
             meta_parser.feed(detail)
-            title = meta_parser.meta.get("og:title") or meta_parser.title_text.strip() or title
+            title = title or meta_parser.meta.get("og:title") or meta_parser.title_text.strip()
             title = re.sub(r"\s+", " ", unescape(title)).strip()
             desc = (meta_parser.meta.get("description") or
                     meta_parser.meta.get("og:description") or "").strip()
