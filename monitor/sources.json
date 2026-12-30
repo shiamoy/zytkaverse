@@ -28,6 +28,20 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": true
+    },
+    {
+      "game": "oh",
+      "name": "Once Human Official News",
+      "url": "https://www.oncehuman.game/news/update/",
+      "role": "official_news_code_discovery",
+      "auto_publish": false
+    },
+    {
+      "game": "wwm",
+      "name": "Where Winds Meet Official News",
+      "url": "https://www.wherewindsmeetgame.com/news/",
+      "role": "official_news_code_discovery",
+      "auto_publish": false
     }
   ]
 }
