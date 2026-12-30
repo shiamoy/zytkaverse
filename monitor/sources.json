@@ -1,9 +1,33 @@
 {
   "check_interval_hours": 3,
   "sources": [
-    {"game":"wwm","name":"WWM Code Tracker","url":"https://raellen.github.io/wherewindsmeet-coupon/","role":"community_tracker","auto_publish":false},
-    {"game":"wwm","name":"WWM Code Guide","url":"https://wherewindsmeet.org/guides/codes","role":"community_code_guide","auto_publish":false},
-    {"game":"oh","name":"Official Christmas Gift Code video","url":"https://www.youtube.com/watch?v=uZxAiDM7Tyc","role":"official_announcement","auto_publish":false},
-    {"game":"oh","name":"Kupon Once Human code directory","url":"https://kupon.kr/en/games/once-human","role":"community_tracker_with_official_verification_labels","auto_publish":false}
+    {
+      "game": "wwm",
+      "name": "WWM Code Tracker",
+      "url": "https://raellen.github.io/wherewindsmeet-coupon/",
+      "role": "community_tracker",
+      "auto_publish": true
+    },
+    {
+      "game": "wwm",
+      "name": "WWM Code Guide",
+      "url": "https://wherewindsmeet.org/guides/codes",
+      "role": "community_code_guide",
+      "auto_publish": false
+    },
+    {
+      "game": "oh",
+      "name": "Official Christmas Gift Code video",
+      "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
+      "role": "official_announcement",
+      "auto_publish": false
+    },
+    {
+      "game": "oh",
+      "name": "Kupon Once Human code directory",
+      "url": "https://kupon.kr/en/games/once-human",
+      "role": "community_tracker_with_official_verification_labels",
+      "auto_publish": true
+    }
   ]
 }
