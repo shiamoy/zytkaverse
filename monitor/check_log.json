@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T19:05:07.474529+00:00",
+  "checked_at": "2026-12-30T21:09:00.192469+00:00",
   "sources": [
     {
       "game": "wwm",
@@ -7,7 +7,7 @@
       "url": "https://raellen.github.io/wherewindsmeet-coupon/",
       "role": "community_tracker",
       "auto_publish": true,
-      "checked_at": "2026-12-30T19:05:03.661152+00:00",
+      "checked_at": "2026-12-30T21:08:56.523873+00:00",
       "result": "ok",
       "candidate_codes": [
         "JTW8MRWJHK"
@@ -24,10 +24,10 @@
       "url": "https://wherewindsmeet.org/guides/codes",
       "role": "community_code_guide",
       "auto_publish": false,
-      "checked_at": "2026-12-30T19:05:03.925138+00:00",
+      "checked_at": "2026-12-30T21:08:56.810901+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "edb3e2e11aa518b37307b66ec44cd441b5cf63612fd92e16168d7845e074f076",
+      "content_hash": "a0bd83828fc5100d4a3eacfc4d3dad4c91c5bc5ae26a61a2c71f64824acf9174",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -39,10 +39,10 @@
       "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
       "role": "official_announcement",
       "auto_publish": false,
-      "checked_at": "2026-12-30T19:05:04.068605+00:00",
+      "checked_at": "2026-12-30T21:08:57.002095+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "28897976a3278816f5da11c59067f1e69ceed442cc55ee87f5b1e08d46231458",
+      "content_hash": "7ddc064887b2a9b6595bd4e0e468fabcf3dca501ae4b1d0682a7edff2e4c3107",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -54,17 +54,47 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": true,
-      "checked_at": "2026-12-30T19:05:04.733955+00:00",
+      "checked_at": "2026-12-30T21:08:57.617848+00:00",
       "result": "ok",
       "candidate_codes": [
         "2026SFOH",
         "CONSOLEDEV",
         "OH25XMAS"
       ],
-      "content_hash": "7d15c16150557dc1f90139c04c5eafa6ef0ba179a4a947ca5e892e5b92b4a79d",
+      "content_hash": "a6c9397d92e34628dae1da3b564ca249d44d0552f5be238f949b5bea6f10be20",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Kupon Global Active codes section (official-page checked label). Candidates are not verified. Manual verification is required. Nothing is automatically published.",
+      "auto_published_codes": []
+    },
+    {
+      "game": "oh",
+      "name": "Once Human Official News",
+      "url": "https://www.oncehuman.game/news/update/",
+      "role": "official_news_code_discovery",
+      "auto_publish": false,
+      "checked_at": "2026-12-30T21:08:58.784554+00:00",
+      "result": "ok",
+      "candidate_codes": [],
+      "content_hash": "d8bab6eda4abfd934e4c605c4d1257597a1abec164eb7a17a5ed7902e1fef187",
+      "changed": true,
+      "candidate_status": "unverified",
+      "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
+      "auto_published_codes": []
+    },
+    {
+      "game": "wwm",
+      "name": "Where Winds Meet Official News",
+      "url": "https://www.wherewindsmeetgame.com/news/",
+      "role": "official_news_code_discovery",
+      "auto_publish": false,
+      "checked_at": "2026-12-30T21:08:59.313295+00:00",
+      "result": "ok",
+      "candidate_codes": [],
+      "content_hash": "9637f43a1d1883de90a50a8532aa797b0117d8e809a22e23b7bcb5fe2002d80f",
+      "changed": true,
+      "candidate_status": "unverified",
+      "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
       "auto_published_codes": []
     }
   ]
