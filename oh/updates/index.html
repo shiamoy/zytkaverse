@@ -236,7 +236,7 @@ function render(){totalPages=Math.max(1,Math.ceil(news.length/perPage));
 }
 render();
 async function loadAutoNews(){try{const response=await fetch("/data/oh-news.json",{cache:"no-store"});if(!response.ok)return;const items=await response.json();if(Array.isArray(items)&&items.length){news=items;currentPage=1;render();}}catch(error){console.warn("Automatic news feed unavailable; showing built-in archive.",error)}}
-loadAutoNews();
+loadAutoNews();setInterval(loadAutoNews,300000);
 </script>
 <style id="zytka-donate-popup-style">
 #zytka-donate-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,12,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
