@@ -176,10 +176,34 @@ def main():
             if not fresh:
                 print(f"{game}: parser returned 0 items; preserving existing feed")
                 continue
-            result = fresh[:MAX_ITEMS]
+            # Merge discoveries with the existing 30-day archive. A partial listing
+            # must never wipe older valid posts that the source page did not return.
+            existing = []
+            if os.path.exists(path):
+                try:
+                    with open(path, "r", encoding="utf-8") as f:
+                        existing = json.load(f)
+                    if not isinstance(existing, list):
+                        existing = []
+                except Exception:
+                    existing = []
+            merged = {}
+            for item in existing + fresh:
+                key = item.get("url") or re.sub(r"[^a-z0-9]+", " ", item.get("title", "").lower()).strip()
+                if key:
+                    if key not in merged or item.get("published_at", "") > merged[key].get("published_at", ""):
+                        merged[key] = item
+            cutoff = datetime.now(timezone.utc).date() - timedelta(days=30)
+            result = [
+                item for item in merged.values()
+                if item.get("published_at") and
+                cutoff <= datetime.fromisoformat(item["published_at"]).date() <= datetime.now(timezone.utc).date()
+            ]
+            result.sort(key=lambda item: item["published_at"], reverse=True)
+            result = result[:MAX_ITEMS]
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
-            print(f"{game}: {len(fresh)} official items fetched; {len(result)} stored")
+            print(f"{game}: {len(fresh)} fetched; {len(result)} stored in rolling 30-day feed")
         except Exception as exc:
             print(f"{game}: feed check failed: {type(exc).__name__}: {exc}")
             if not os.path.exists(path):
