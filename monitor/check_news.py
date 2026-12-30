@@ -166,8 +166,11 @@ def main():
         path = os.path.join(DATA, f"{game}-news.json")
         try:
             fresh = parse_game(game, url)
-            # Replace the snapshot on a successful fetch so stale or malformed
-            # cards from earlier parser versions cannot survive indefinitely.
+            # Never erase a working feed when the source parser returns no items.
+            # Empty results can mean a temporary site/layout/network change.
+            if not fresh:
+                print(f"{game}: parser returned 0 items; preserving existing feed")
+                continue
             result = fresh[:MAX_ITEMS]
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
