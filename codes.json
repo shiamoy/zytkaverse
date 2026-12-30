@@ -139,6 +139,20 @@
       "expires": "Not specified",
       "checked": "2026-12-29",
       "source": "AZZEL83"
+    },
+    {
+      "code": "2026SFOH",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-30",
+      "source": "Kupon Once Human code directory"
+    },
+    {
+      "code": "OH25XMAS",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2026-12-30",
+      "source": "Kupon Once Human code directory"
     }
   ],
   "wwm": [
