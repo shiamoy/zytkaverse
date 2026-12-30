@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T04:06:40.939383+00:00",
+  "checked_at": "2026-12-30T07:24:27.234792+00:00",
   "sources": [
     {
       "game": "wwm",
@@ -7,7 +7,7 @@
       "url": "https://raellen.github.io/wherewindsmeet-coupon/",
       "role": "community_tracker",
       "auto_publish": false,
-      "checked_at": "2026-12-30T04:06:37.782725+00:00",
+      "checked_at": "2026-12-30T07:24:24.770090+00:00",
       "result": "ok",
       "candidate_codes": [
         "AWR4A3KT6M",
@@ -27,12 +27,12 @@
       "url": "https://wherewindsmeet.org/guides/codes",
       "role": "community_code_guide",
       "auto_publish": false,
-      "checked_at": "2026-12-30T04:06:37.977902+00:00",
+      "checked_at": "2026-12-30T07:24:24.958511+00:00",
       "result": "ok",
       "candidate_codes": [
         "1113HUTUOGO"
       ],
-      "content_hash": "36a03a05bb4b1c8235d8ecfca3565710804307df59c894f1f402973174675a44",
+      "content_hash": "1157809918bb9140b752bb90829f4e6f939d6acf70320a33cbd78c9b511754a5",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published."
@@ -43,10 +43,10 @@
       "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
       "role": "official_announcement",
       "auto_publish": false,
-      "checked_at": "2026-12-30T04:06:38.104796+00:00",
+      "checked_at": "2026-12-30T07:24:25.064550+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "556bfb90e91a9dbbeea97f573ea15def36305d81aba91b731f260e2c6cfce6bb",
+      "content_hash": "54a73dd4684132fe9a58cbe4ee6a3b3203134ba32402a09e32f8ca3dda273f6d",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published."
@@ -57,10 +57,10 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": false,
-      "checked_at": "2026-12-30T04:06:38.989517+00:00",
+      "checked_at": "2026-12-30T07:24:25.619946+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "fbd57118ac395ffcbfceed6b1ec5d56e18cae84b5a8924517ceab71297731437",
+      "content_hash": "b810108751f513766866fc52d3c406c01ebce324e188968e995b7eb636e8b86b",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Kupon Global Active codes section (official-page checked label). Candidates are not verified. Manual verification is required. Nothing is automatically published."
