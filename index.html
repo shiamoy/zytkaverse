@@ -53,4 +53,34 @@ header>.header-actions{display:flex;align-items:center;justify-content:flex-end;
 </style><div id="zytka-donate-overlay" aria-hidden="true"><section id="zytka-donate-dialog" role="dialog" aria-modal="true" aria-labelledby="zytka-donate-title"><button id="zytka-donate-close" type="button" aria-label="Close">×</button><h2 id="zytka-donate-title">Enjoying ZYTKAVERSE?</h2><p>If this site helps you stay updated, you can support its development. Every little bit is appreciated.</p><a id="zytka-donate-action" href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">♥ Support ZYTKA</a><button id="zytka-donate-later" type="button">Maybe later</button></section></div>
 <script id="zytka-menu-controller">
 (()=>{const header=document.querySelector("header"),toggle=document.getElementById("menu-toggle"),menu=document.getElementById("site-menu"),backdrop=document.getElementById("menu-backdrop"),closeButton=document.getElementById("menu-close");const update=()=>header?.classList.toggle("scrolled",window.scrollY>4);update();window.addEventListener("scroll",update,{passive:true});if(!toggle||!menu||!backdrop)return;const close=()=>{menu.classList.remove("open");backdrop.classList.remove("open");toggle.setAttribute("aria-expanded","false")};const open=()=>{menu.classList.add("open");backdrop.classList.add("open");toggle.setAttribute("aria-expanded","true")};toggle.addEventListener("click",()=>menu.classList.contains("open")?close():open());backdrop.addEventListener("click",close);closeButton?.addEventListener("click",close);menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();
-</script></body></html>
+</script><style id="zytka-login-popup-style">
+#zytka-login-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#zytka-login-overlay.open{display:flex}
+#zytka-login-dialog{position:relative;width:min(410px,100%);padding:28px 24px 24px;color:#fff;background:linear-gradient(145deg,rgba(20,31,43,.98),rgba(12,19,30,.98));border:1px solid var(--login-accent,#45ddff);border-radius:18px;box-shadow:0 22px 80px #0009}
+#zytka-login-dialog h2{margin:0 35px 8px 0;font:700 1.2rem Orbitron,Inter,sans-serif}
+#zytka-login-dialog p{margin:0 0 18px;color:#b9c5c9;font-size:.86rem}
+#zytka-login-close{position:absolute;right:12px;top:10px;width:34px;height:34px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:21px;cursor:pointer}
+#zytka-login-google,#zytka-login-send{width:100%;padding:11px 14px;border:1px solid var(--login-accent,#45ddff);border-radius:9px;background:var(--login-accent,#45ddff);color:#07131b;font-weight:800;cursor:pointer}
+#zytka-login-email{width:100%;box-sizing:border-box;margin:12px 0 9px;padding:12px;border:1px solid #ffffff45;border-radius:9px;background:#06101a;color:#fff;font:inherit}
+#zytka-login-status{min-height:20px;margin:12px 0 0!important;font-size:.8rem!important}
+body:has(.banner h1) #zytka-login-dialog{--login-accent:#45ddff}
+body:has(.banner h1) #zytka-login-dialog.wwm-login{--login-accent:#e8bd70}
+</style>
+<div id="zytka-login-overlay" aria-hidden="true"><section id="zytka-login-dialog" role="dialog" aria-modal="true" aria-labelledby="zytka-login-title"><button id="zytka-login-close" type="button" aria-label="Close">×</button><h2 id="zytka-login-title">Login to ZYTKAVERSE</h2><p>Sign in to join the community, report redeem codes, and comment.</p><button id="zytka-login-google" type="button">Continue with Google</button><input id="zytka-login-email" type="email" autocomplete="email" placeholder="Your email address"><button id="zytka-login-send" type="button">Send Login Link</button><p id="zytka-login-status" role="status" aria-live="polite"></p></section></div>
+<script type="module" id="zytka-login-popup-script">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2.89.0";
+const sb=createClient("https://pqnhvltjmtibeqkxsvhx.supabase.co","sb_publishable_tdO7khJ6QxIiYpH4Rnx0Bg_wTTFOx66");
+const overlay=document.getElementById("zytka-login-overlay"),dialog=document.getElementById("zytka-login-dialog"),status=document.getElementById("zytka-login-status");
+if(overlay&&dialog){
+ if(location.pathname.startsWith("/wwm"))dialog.classList.add("wwm-login");
+ const open=()=>{overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.getElementById("zytka-login-email").focus()};
+ const close=()=>{overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");status.textContent=""};
+ document.querySelectorAll("#site-menu a").forEach(a=>{if(/Login|Sign in/i.test(a.textContent)){a.href="#login";a.addEventListener("click",e=>{e.preventDefault();document.getElementById("site-menu")?.classList.remove("open");document.getElementById("menu-backdrop")?.classList.remove("open");document.getElementById("menu-toggle")?.setAttribute("aria-expanded","false");open()})}});
+ document.getElementById("zytka-login-close").addEventListener("click",close);
+ overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ document.getElementById("zytka-login-google").addEventListener("click",async()=>{status.textContent="Opening Google sign-in…";const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(r.error)status.textContent=r.error.message});
+ document.getElementById("zytka-login-send").addEventListener("click",async()=>{const email=document.getElementById("zytka-login-email").value.trim();if(!email){status.textContent="Enter your email address first.";return}status.textContent="Sending login link…";const r=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});status.textContent=r.error?r.error.message:"Login link sent. Check your email inbox.";});
+}
+</script>
+</body></html>
