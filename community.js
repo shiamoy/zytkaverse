@@ -7,6 +7,15 @@ let currentUser = null;
 let pendingEmail = "";
 function message(s, bad=false){$("community-message").textContent=s;$("community-message").style.color=bad?"#ff9b9b":"#9fe8c1";}
 function code(){return $("community-code").value;}
+function filterCommunityCodes(){
+ const q=$("community-code-search").value.trim().toLowerCase();
+ const select=$("community-code"), selected=select.value;
+ const options=JSON.parse(select.dataset.allOptions||"[]");
+ const filtered=options.filter(x=>x.toLowerCase().includes(q));
+ select.innerHTML=filtered.map(x=>"<option value='"+esc(x)+"'>"+esc(x)+"</option>").join("")||'<option value="">No matching codes</option>';
+ if(filtered.includes(selected))select.value=selected;else if(filtered.length){select.value=filtered[0];load();}
+ $("community-code-count").textContent=filtered.length+" of "+options.length+" codes";
+}
 async function refresh(){
  const result=await supabase.auth.getUser(); currentUser=result.data.user;
  $("community-auth").hidden=!!currentUser;$("community-user").hidden=!currentUser;
@@ -62,6 +71,7 @@ async function feedback(status){
  message("Feedback recorded. It does not automatically change the code's official status.");await load();
 }
 $("community-code").addEventListener("change",load);
+$("community-code-search").addEventListener("input",filterCommunityCodes);
 $("community-email-send").addEventListener("click",emailLogin);
 $("community-email-verify").addEventListener("click",verifyEmailCode);
 $("community-google").addEventListener("click",googleLogin);
@@ -71,7 +81,7 @@ $("community-signout").addEventListener("click",async()=>{await supabase.auth.si
 supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 fetch("/codes.json").then(r=>r.json()).then(d=>{
  const list=d[game]||[];
- $("community-code").innerHTML=list.length?list.map(x=>'<option value="'+esc(x.code)+'">'+esc(x.code)+'</option>').join(""):'<option value="">No codes listed</option>';
+ const codes=list.map(x=>x.code);$("community-code").dataset.allOptions=JSON.stringify(codes);$("community-code").innerHTML=codes.length?codes.map(x=>"<option value='"+esc(x)+"'>"+esc(x)+"</option>").join(""):'<option value="">No codes listed</option>';$("community-code-count").textContent=codes.length+" codes";
  load();
 }).catch(()=>message("Could not load code list.",true));
 refresh();
