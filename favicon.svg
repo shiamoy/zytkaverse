@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="15" fill="#07131b"/>
-<path d="M15 14h34v8H26l22 20v8H14v-8h22L15 22z" fill="#45ddff"/>
-<path d="M38 14h11v8H38z" fill="#e8bd70"/>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16084a"/><stop offset="1" stop-color="#080323"/></linearGradient>
+ <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9dfff"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="12" fill="url(#bg)"/>
+<!-- cyan and magenta glitch offsets -->
+<path d="M17 13h32v7H24v5h-7v-5h-3v-7h3zm32 7h5v5h-5zM47 25 30 38h10L17 52v-7h7v-4h7l12-9H17v-7h30z" fill="#16d9ff" transform="translate(-2 0)"/>
+<path d="M17 13h32v7H24v5h-7v-5h-3v-7h3zm32 7h5v5h-5zM47 25 30 38h10L17 52v-7h7v-4h7l12-9H17v-7h30z" fill="#f02acb" transform="translate(2 0)"/>
+<path d="M17 13h32v7H24v5h-7v-5h-3v-7h3zm32 7h5v5h-5zM47 25 30 38h10L17 52v-7h7v-4h7l12-9H17v-7h30z" fill="url(#face)"/>
 </svg>
