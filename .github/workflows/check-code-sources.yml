@@ -22,15 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Check configured sources
-        run: python monitor/check_sources.py
-      - name: Refresh official news feeds
-        run: python monitor/check_news.py
-      - name: Save source check state and news feeds
+      - name: Refresh codes and official news from latest main
         run: |
+          git fetch origin main
+          git reset --hard origin/main
+          python monitor/check_sources.py
+          python monitor/check_news.py
           git config user.name 'zytkaverse-bot'
           git config user.email 'actions@users.noreply.github.com'
           git add monitor/source_state.json monitor/check_log.json codes.json data/oh-news.json data/wwm-news.json
-          git diff --cached --quiet || git commit -m 'chore: update redeem source checks'
-          git pull --rebase origin main
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update game codes and official news'
+            git pull --rebase origin main
+            git push
+          fi
