@@ -186,7 +186,8 @@ function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 function render(){
  const q=document.getElementById('search').value.toLowerCase().trim(),s=document.getElementById('status').value;
  const rows=data.filter(x=>(!q||x.code.toLowerCase().includes(q))&&(s==='all'||x.status===s));
- const order=document.getElementById('sort-order').value;\n rows.sort((a,b)=>{const av=order==='latest'?(a.checked||''):(a.added_at||'');const bv=order==='latest'?(b.checked||''):(b.added_at||'');return bv.localeCompare(av)});
+ const order=document.getElementById('sort-order').value;
+ rows.sort((a,b)=>{const av=order==='latest'?(a.checked||''):(a.added_at||'');const bv=order==='latest'?(b.checked||''):(b.added_at||'');return bv.localeCompare(av)});
  const size=Number(document.getElementById('page-size').value)||25,totalPages=Math.max(1,Math.ceil(rows.length/size));
  currentPage=Math.min(currentPage,totalPages);
  const start=(currentPage-1)*size,visible=rows.slice(start,start+size);
