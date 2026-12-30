@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'monitor/check_sources.py'
+      - 'monitor/check_news.py'
       - 'monitor/sources.json'
       - '.github/workflows/check-code-sources.yml'
 permissions:
@@ -20,10 +21,12 @@ jobs:
           python-version: '3.x'
       - name: Check configured sources
         run: python monitor/check_sources.py
-      - name: Save source check state
+      - name: Refresh official news feeds
+        run: python monitor/check_news.py
+      - name: Save source check state and news feeds
         run: |
           git config user.name 'zytkaverse-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add monitor/source_state.json monitor/check_log.json codes.json
+          git add monitor/source_state.json monitor/check_log.json codes.json data/oh-news.json data/wwm-news.json
           git diff --cached --quiet || git commit -m 'chore: update redeem source checks'
           git push
