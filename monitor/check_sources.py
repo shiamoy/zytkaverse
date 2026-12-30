@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
@@ -320,6 +321,15 @@ def main():
         "checked_at": now(),
         "sources": results,
     })
+
+    failures = [row for row in results if row.get("result") != "ok"]
+    print(f"Source check summary: {len(results) - len(failures)}/{len(results)} sources read successfully.")
+    if failures:
+        print("Failed sources: " + "; ".join(
+            f"{row.get('name', row.get('url', 'unknown'))}: {row.get('note', 'unknown error')}"
+            for row in failures
+        ))
+        sys.exit(1)
 
 
 if __name__ == "__main__":
