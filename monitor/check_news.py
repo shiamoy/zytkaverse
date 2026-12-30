@@ -62,25 +62,20 @@ def fetch(url):
         charset = response.headers.get_content_charset() or "utf-8"
     return raw.decode(charset, errors="replace")
 
-def date_from(html, meta):
-    value = meta.get("article:published_time") or meta.get("date") or meta.get("pubdate") or ""
-    candidates = [value, html[:250000]]
-    patterns = [
-        (r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", "%Y-%m-%d"),
-        (r"(20\d{2})\.(\d{1,2})\.(\d{1,2})", "%Y-%m-%d"),
-    ]
-    for source in candidates:
-        for pattern, fmt in patterns:
-            m = re.search(pattern, source)
-            if m:
-                try:
-                    return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
-                except ValueError:
-                    pass
-        m = re.search(r"\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b", source)
+def date_from(html, meta, url=""):
+    # The official article URL embeds the publication date as YYYYMMDD.
+    m = re.search(r"/(20\d{2})(\d{2})(\d{2})/", urlparse(url).path)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
+        except ValueError:
+            pass
+    value = meta.get("article:published_time") or meta.get("datePublished") or meta.get("date") or meta.get("pubdate") or ""
+    for pattern in (r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", r"(20\d{2})\.(\d{1,2})\.(\d{1,2})"):
+        m = re.search(pattern, value)
         if m:
             try:
-                return datetime(int(m.group(3)), int(m.group(1)), int(m.group(2))).date().isoformat()
+                return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
             except ValueError:
                 pass
     return ""
@@ -127,8 +122,8 @@ def parse_game(game, listing_url):
             desc = (meta_parser.meta.get("description") or
                     meta_parser.meta.get("og:description") or "").strip()
             desc = re.sub(r"\s+", " ", unescape(desc))
-            published = date_from(detail, meta_parser.meta)
-            if not published:
+            published = date_from(detail, meta_parser.meta, url)
+            if not published or published > datetime.now(timezone.utc).date().isoformat():
                 continue
             items.append({
                 "date": datetime.fromisoformat(published).strftime("%d %b %Y").upper(),
@@ -143,7 +138,16 @@ def parse_game(game, listing_url):
             print(f"{game} article skipped: {url}: {type(exc).__name__}: {exc}")
         if len(items) >= MAX_ITEMS:
             break
-    items.sort(key=lambda x: x["published_at"], reverse=True)
+    # Some official listing pages expose mirrored links for the same announcement.
+    # Keep only one card per normalized title, preferring the newest dated item.
+    unique = {}
+    for item in items:
+        key = re.sub(r"[^a-z0-9]+", " ", item["title"].lower()).strip()
+        if not key:
+            continue
+        if key not in unique or item["published_at"] > unique[key]["published_at"]:
+            unique[key] = item
+    items = sorted(unique.values(), key=lambda x: x["published_at"], reverse=True)
     return items
 
 def main():
