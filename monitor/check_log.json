@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T21:12:41.635670+00:00",
+  "checked_at": "2026-12-30T21:53:53.594824+00:00",
   "sources": [
     {
       "game": "wwm",
@@ -7,7 +7,7 @@
       "url": "https://raellen.github.io/wherewindsmeet-coupon/",
       "role": "community_tracker",
       "auto_publish": true,
-      "checked_at": "2026-12-30T21:12:38.550172+00:00",
+      "checked_at": "2026-12-30T21:53:49.431297+00:00",
       "result": "ok",
       "candidate_codes": [
         "JTW8MRWJHK"
@@ -24,10 +24,10 @@
       "url": "https://wherewindsmeet.org/guides/codes",
       "role": "community_code_guide",
       "auto_publish": false,
-      "checked_at": "2026-12-30T21:12:38.749631+00:00",
+      "checked_at": "2026-12-30T21:53:49.605400+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "f2940db3f75e95b87b061ce9aa2e4234b2b030591bc7effacbb1377036c0d40d",
+      "content_hash": "5954a94ceea66b36b84f32cd40978ca3b1f57839d3d4e87090d6dddc6c9176d4",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -39,10 +39,13 @@
       "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
       "role": "official_announcement",
       "auto_publish": false,
-      "checked_at": "2026-12-30T21:12:38.853444+00:00",
-      "result": "error",
+      "checked_at": "2026-12-30T21:53:49.715577+00:00",
+      "result": "ok",
       "candidate_codes": [],
-      "note": "HTTPError: HTTP Error 429: Too Many Requests",
+      "content_hash": "b39ba206e7e15e1a60b1d90bb51fc2e2bc26d3e1194d054aef34a11dd31b3680",
+      "changed": true,
+      "candidate_status": "unverified",
+      "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
       "auto_published_codes": []
     },
     {
@@ -51,14 +54,14 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": true,
-      "checked_at": "2026-12-30T21:12:39.355617+00:00",
+      "checked_at": "2026-12-30T21:53:50.491246+00:00",
       "result": "ok",
       "candidate_codes": [
         "2026SFOH",
         "CONSOLEDEV",
         "OH25XMAS"
       ],
-      "content_hash": "adcecad58e2571b58e0c97a05c7ca694d8faf339ccad033f6b9e176bc86930c5",
+      "content_hash": "ae21ab67d076201aa6955713042262f109b2361ecc51d681b67a143a49b23531",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Kupon Global Active codes section (official-page checked label). Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -70,7 +73,7 @@
       "url": "https://www.oncehuman.game/news/update/",
       "role": "official_news_code_discovery",
       "auto_publish": false,
-      "checked_at": "2026-12-30T21:12:40.795440+00:00",
+      "checked_at": "2026-12-30T21:53:52.044982+00:00",
       "result": "ok",
       "candidate_codes": [],
       "content_hash": "d8bab6eda4abfd934e4c605c4d1257597a1abec164eb7a17a5ed7902e1fef187",
@@ -85,7 +88,7 @@
       "url": "https://www.wherewindsmeetgame.com/news/",
       "role": "official_news_code_discovery",
       "auto_publish": false,
-      "checked_at": "2026-12-30T21:12:41.248839+00:00",
+      "checked_at": "2026-12-30T21:53:52.752802+00:00",
       "result": "ok",
       "candidate_codes": [],
       "content_hash": "9637f43a1d1883de90a50a8532aa797b0117d8e809a22e23b7bcb5fe2002d80f",
