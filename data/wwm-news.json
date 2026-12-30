@@ -1,1 +1,101 @@
-[]
+[
+  {
+    "date": "29 DEC 2026",
+    "published_at": "2026-12-29",
+    "tag": "DEVELOPER",
+    "title": "The Making of [Blood and Silk]: An Ambition We Couldn't Walk Away From",
+    "text": "Behind-the-scenes look at the design and development of the Blood and Silk campaign in Jiangnan.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1229devletter.html",
+    "source": "Official"
+  },
+  {
+    "date": "25 DEC 2026",
+    "published_at": "2026-12-25",
+    "tag": "PATCH NOTES",
+    "title": "Version 2.5 Optimization and Fixes Announcement (December 25)",
+    "text": "Lists December 25 fixes and optimizations, including social controller changes and known issues under investigation.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/BlossomsinBloomPatchNotes.html",
+    "source": "Official"
+  },
+  {
+    "date": "25 DEC 2026",
+    "published_at": "2026-12-25",
+    "tag": "VERSION UPDATE",
+    "title": "[Blossoms in Bloom] Version 2.5.2 Update Overview - December 25",
+    "text": "Official overview of the 2.5.2 update for the Blossoms in Bloom content cycle.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/Jiangnan1225.html",
+    "source": "Official"
+  },
+  {
+    "date": "23 DEC 2026",
+    "published_at": "2026-12-23",
+    "tag": "APPEARANCES",
+    "title": "Version 2.5 New Appearances Overview - December 25",
+    "text": "Showcases the Dragon's Vigil draw set and related appearance items.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1225appearance.html",
+    "source": "Official"
+  },
+  {
+    "date": "16 DEC 2026",
+    "published_at": "2026-12-16",
+    "tag": "DEVELOPER",
+    "title": "Dev Letter | A New Era Beyond: Setting Sail from Jiangnan",
+    "text": "Developer letter reflecting on the Jiangnan expansion and the next era of Where Winds Meet.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1216devletter.html",
+    "source": "Official"
+  },
+  {
+    "date": "16 DEC 2026",
+    "published_at": "2026-12-16",
+    "tag": "VERSION UPDATE",
+    "title": "[Blossoms in Bloom] Version 2.5 Update Overview - December 18",
+    "text": "Official overview of the December 18 Version 2.5 update.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1218update.html",
+    "source": "Official"
+  },
+  {
+    "date": "16 DEC 2026",
+    "published_at": "2026-12-16",
+    "tag": "APPEARANCES",
+    "title": "Version 2.5 New Appearances Overview - December 18&20",
+    "text": "Introduces Galloping Fortune and Whisper of Spring appearance releases.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1218appearance.html",
+    "source": "Official"
+  },
+  {
+    "date": "09 DEC 2026",
+    "published_at": "2026-12-09",
+    "tag": "VERSION UPDATE",
+    "title": "[Blossoms in Bloom] Version 2.5 Update Overview - December 10",
+    "text": "Official overview of the December 10 Version 2.5 update and its gameplay changes.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/BlossomsinBloom.html",
+    "source": "Official"
+  },
+  {
+    "date": "08 DEC 2026",
+    "published_at": "2026-12-08",
+    "tag": "APPEARANCES",
+    "title": "Version 2.5 New Appearances Overview - December 10",
+    "text": "Introduces the Persimmon Bliss battle pass set and related appearance content.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1210appearance.html",
+    "source": "Official"
+  },
+  {
+    "date": "06 DEC 2026",
+    "published_at": "2026-12-06",
+    "tag": "EVENT",
+    "title": "[Guild Gameplay Update] Gilded Foliage: Preliminary",
+    "text": "Announcement for the Gilded Foliage guild gameplay event.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/GildedFoliage.html",
+    "source": "Official"
+  },
+  {
+    "date": "02 DEC 2026",
+    "published_at": "2026-12-02",
+    "tag": "VERSION UPDATE",
+    "title": "[Across Autumn Waters] Version 2.4 Update Overview - December 6",
+    "text": "Official overview of the Version 2.4 update released in the December 6 update cycle.",
+    "url": "https://www.wherewindsmeetgame.com/news/official/1206update.html",
+    "source": "Official"
+  }
+]
