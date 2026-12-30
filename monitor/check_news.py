@@ -2,7 +2,7 @@
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
@@ -137,7 +137,6 @@ def parse_game(game, listing_url):
             today = datetime.now(timezone.utc).date()
             if not published or published > today.isoformat():
                 continue
-            from datetime import timedelta
             if datetime.fromisoformat(published).date() < today - timedelta(days=30):
                 continue
             items.append({
@@ -171,13 +170,8 @@ def main():
         path = os.path.join(DATA, f"{game}-news.json")
         try:
             fresh = parse_game(game, url)
-            # Never erase a working feed when the source parser returns no items.
-            # Empty results can mean a temporary site/layout/network change.
-            if not fresh:
-                print(f"{game}: parser returned 0 items; preserving existing feed")
-                continue
-            # Merge discoveries with the existing 30-day archive. A partial listing
-            # must never wipe older valid posts that the source page did not return.
+            # Merge discoveries with the existing archive, then prune expired posts.
+            # A zero-result parser must not erase valid posts that are still within 30 days.
             existing = []
             if os.path.exists(path):
                 try:
@@ -201,6 +195,8 @@ def main():
             ]
             result.sort(key=lambda item: item["published_at"], reverse=True)
             result = result[:MAX_ITEMS]
+            # Keep the previous file intact only if parsing failed (handled below).
+            # A successful empty parse still prunes records older than 30 days.
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
             print(f"{game}: {len(fresh)} fetched; {len(result)} stored in rolling 30-day feed")
