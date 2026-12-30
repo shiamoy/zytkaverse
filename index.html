@@ -75,7 +75,7 @@ if(overlay&&dialog){
  const loginLink=[...document.querySelectorAll("#site-menu a")].find(a=>/Login|Sign in|Account/i.test(a.textContent));
  const syncLoginState=async()=>{const {data:{session}}=await sb.auth.getSession();if(loginLink){loginLink.textContent=session?.user?.email?"Signed in: "+session.user.email:"Login / Sign in";loginLink.href="#login";}};
  syncLoginState();
- sb.auth.onAuthStateChange(()=>syncLoginState());
+ sb.auth.onAuthStateChange(()=>{setTimeout(()=>syncLoginState(),0);});
  if(location.pathname.startsWith("/wwm"))dialog.classList.add("wwm-login");
  const open=()=>{overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.getElementById("zytka-login-email").focus()};
  const close=()=>{overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");status.textContent=""};
