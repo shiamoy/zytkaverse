@@ -38,7 +38,7 @@ async function emailLogin(){
 async function verifyEmailCode(){
  const token=$("community-token").value.trim();
  if(!pendingEmail)return message("Request a code first.",true);
- if(!/^\\d{6}$/.test(token))return message("Enter the 6-digit code from your email.",true);
+ if(!/^\d{6}$/.test(token))return message("Enter the 6-digit code from your email.",true);
  const r=await supabase.auth.verifyOtp({email:pendingEmail,token,type:"email"});
  if(r.error)return message(r.error.message,true);
  message("Signed in successfully.");
