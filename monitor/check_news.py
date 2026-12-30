@@ -117,11 +117,21 @@ def parse_game(game, listing_url):
             detail = fetch(url)
             meta_parser = MetaParser()
             meta_parser.feed(detail)
-            title = title or meta_parser.meta.get("og:title") or meta_parser.title_text.strip()
-            title = re.sub(r"\s+", " ", unescape(title)).strip()
-            desc = (meta_parser.meta.get("description") or
-                    meta_parser.meta.get("og:description") or "").strip()
+            # Listing anchor text often contains the entire teaser/body, not the headline.
+            # Prefer article-level metadata/title and only fall back to listing text.
+            article_title = (meta_parser.meta.get("og:title") or
+                             meta_parser.meta.get("twitter:title") or
+                             meta_parser.title_text.strip())
+            title = re.sub(r"\s+", " ", unescape(article_title or title)).strip()
+            title = re.sub(r"^\[latest\]\s*", "", title, flags=re.I)
+            title = re.split(r"\s+(?:Dear Metas[, :]|Dear Jianghu Friends[, :])", title, maxsplit=1, flags=re.I)[0].strip(" -|")
+            desc = (meta_parser.meta.get("og:description") or
+                    meta_parser.meta.get("description") or
+                    meta_parser.meta.get("twitter:description") or "").strip()
             desc = re.sub(r"\s+", " ", unescape(desc))
+            # Ignore generic site-wide descriptions; do not repeat them on every card.
+            if desc and any(s in desc.lower() for s in ("strange worlds survival game", "browse official", "news & updates")):
+                desc = ""
             published = date_from(detail, meta_parser.meta, url)
             if not published or published > datetime.now(timezone.utc).date().isoformat():
                 continue
@@ -130,7 +140,7 @@ def parse_game(game, listing_url):
                 "published_at": published,
                 "tag": tag_for(title),
                 "title": title[:180],
-                "text": desc[:420] or "Open the official announcement for the full details.",
+                "text": desc[:420] or "Read the official announcement for the full details.",
                 "url": url,
                 "source": "Official",
             })
