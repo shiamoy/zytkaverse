@@ -185,7 +185,8 @@ function isNew(date){if(!date)return false;const d=new Date(date+'T00:00:00');if
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
  const q=document.getElementById('search').value.toLowerCase().trim(),s=document.getElementById('status').value;
- const rows=data.filter(x=>(!q||x.code.toLowerCase().includes(q))&&(s==='all'||x.status===s));\n const order=document.getElementById('sort-order').value;\n rows.sort((a,b)=>{const av=order==='latest'?(a.checked||''):(a.added_at||'');const bv=order==='latest'?(b.checked||''):(b.added_at||'');return bv.localeCompare(av)});
+ const rows=data.filter(x=>(!q||x.code.toLowerCase().includes(q))&&(s==='all'||x.status===s));
+ const order=document.getElementById('sort-order').value;\n rows.sort((a,b)=>{const av=order==='latest'?(a.checked||''):(a.added_at||'');const bv=order==='latest'?(b.checked||''):(b.added_at||'');return bv.localeCompare(av)});
  const size=Number(document.getElementById('page-size').value)||25,totalPages=Math.max(1,Math.ceil(rows.length/size));
  currentPage=Math.min(currentPage,totalPages);
  const start=(currentPage-1)*size,visible=rows.slice(start,start+size);
@@ -198,7 +199,8 @@ function render(){
 fetch('../../codes.json').then(r=>r.json()).then(d=>{data=d.wwm||[];render()}).catch(()=>document.getElementById('count').textContent='Could not load codes.');
 document.getElementById('search').oninput=()=>{currentPage=1;render()};
 document.getElementById('status').onchange=()=>{currentPage=1;render()};
-document.getElementById('page-size').onchange=()=>{currentPage=1;render()};\ndocument.getElementById('sort-order').onchange=()=>{currentPage=1;render()};
+document.getElementById('page-size').onchange=()=>{currentPage=1;render()};
+document.getElementById('sort-order').onchange=()=>{currentPage=1;render()};
 document.getElementById('pagination').onclick=e=>{const b=e.target.closest('[data-page]');if(b){currentPage=Number(b.dataset.page);render();document.getElementById('codes-panel').scrollIntoView({behavior:'smooth',block:'start'})}};
 document.getElementById('reset-copied').onclick=()=>{localStorage.removeItem(key);render()};
 </script><script type="module" src="/community.js"></script><style id="zytka-donate-popup-style">
