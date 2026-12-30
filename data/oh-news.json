@@ -3,9 +3,90 @@
     "date": "30 DEC 2026",
     "published_at": "2026-12-30",
     "tag": "VERSION UPDATE",
-    "title": "CONSOLE VERSION PLAY FOR FREE NOW - Once Human Official",
-    "text": "Read the official announcement for the full details.",
+    "title": "Version 3.2.4 Update Announcement (December 30 PT)",
+    "text": "Introduces Unknown Rift, combat balance adjustments, Custom Server improvements, territory and social features, and bug fixes.",
+    "url": "https://www.oncehuman.game/news/update/20261230/40780_1324526.html",
+    "source": "Official"
+  },
+  {
+    "date": "30 DEC 2026",
+    "published_at": "2026-12-30",
+    "tag": "OFFICIAL NEWS",
+    "title": "Fair Play Announcement (December 18, 2026 – December 24, 2026)",
+    "text": "Reports enforcement actions and reminders about cheating, malicious behavior, and player reporting.",
     "url": "https://www.oncehuman.game/news/update/20261230/40780_1324600.html",
+    "source": "Official"
+  },
+  {
+    "date": "28 DEC 2026",
+    "published_at": "2026-12-28",
+    "tag": "PATCH NOTES",
+    "title": "3.2.3 Bug Fixes (December 26)",
+    "text": "Lists fixes and asks players to report remaining issues through the in-game support channels.",
+    "url": "https://www.oncehuman.game/news/update/20261228/40780_1324213.html",
+    "source": "Official"
+  },
+  {
+    "date": "27 DEC 2026",
+    "published_at": "2026-12-27",
+    "tag": "NOTICE",
+    "title": "Notice on PS Login Issue Fix",
+    "text": "Confirms a fix for the PlayStation login issue and asks players to download the latest patch.",
+    "url": "https://www.oncehuman.game/news/update/20261227/40780_1324105.html",
+    "source": "Official"
+  },
+  {
+    "date": "25 DEC 2026",
+    "published_at": "2026-12-25",
+    "tag": "OFFICIAL NEWS",
+    "title": "Fair Play Announcement (December 4, 2026 – December 17, 2026)",
+    "text": "Reports enforcement actions during the stated period and explains how players can report violations or appeal penalties.",
+    "url": "https://www.oncehuman.game/news/update/20261225/40780_1324046.html",
+    "source": "Official"
+  },
+  {
+    "date": "24 DEC 2026",
+    "published_at": "2026-12-24",
+    "tag": "PATCH NOTES",
+    "title": "3.2.3 Bug Fixes (December 24)",
+    "text": "Official maintenance-era bug-fix notice with support instructions for players encountering issues.",
+    "url": "https://www.oncehuman.game/news/update/20261224/40780_1323895.html",
+    "source": "Official"
+  },
+  {
+    "date": "23 DEC 2026",
+    "published_at": "2026-12-23",
+    "tag": "PATCH NOTES",
+    "title": "3.2.3 Bug Fixes (December 23)",
+    "text": "Official bug-fix notice and instructions for submitting player feedback.",
+    "url": "https://www.oncehuman.game/news/update/20261223/40780_1323719.html",
+    "source": "Official"
+  },
+  {
+    "date": "18 DEC 2026",
+    "published_at": "2026-12-18",
+    "tag": "PATCH NOTES",
+    "title": "3.2.3 Bug Fixes (December 18)",
+    "text": "Official bug-fix notice and player support instructions.",
+    "url": "https://www.oncehuman.game/news/update/20261218/40780_1323324.html",
+    "source": "Official"
+  },
+  {
+    "date": "17 DEC 2026",
+    "published_at": "2026-12-17",
+    "tag": "VERSION UPDATE",
+    "title": "Version 3.2.3 Update Announcement (December 16 PT)",
+    "text": "Adds Christmas-themed Deviations and events, Custom Server content, and gameplay improvements.",
+    "url": "https://www.oncehuman.game/news/update/20261216/40780_1323066.html",
+    "source": "Official"
+  },
+  {
+    "date": "02 DEC 2026",
+    "published_at": "2026-12-02",
+    "tag": "VERSION UPDATE",
+    "title": "Version 3.2.2 Update Announcement (December 2 PT)",
+    "text": "Introduces first-person combat and survival improvements, Radiance updates, customization options, and Custom Server changes.",
+    "url": "https://www.oncehuman.game/news/update/20261202/40780_1321804.html",
     "source": "Official"
   }
 ]
