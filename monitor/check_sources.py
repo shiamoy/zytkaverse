@@ -128,7 +128,7 @@ def extract_kupon_oncehuman(html):
 
     candidates = set()
     for match in re.finditer(
-        r"\\b([A-Z0-9]{6,20})\\s+Copy\\b",
+        r"\b([A-Z0-9]{6,20})\s+Copy\b",
         active.group(1),
         re.IGNORECASE,
     ):
@@ -270,6 +270,47 @@ def main():
             f"{source['game']} | {source['name']} | "
             f"{row['result']} | "
             f"candidates={len(row['candidate_codes'])}"
+        )
+
+    # Auto-publish only sources explicitly enabled in sources.json.
+    # Existing entries are preserved; newly detected codes are added once.
+    codes_path = os.path.join(ROOT, "codes.json")
+    published = load_json(codes_path, {"oh": [], "wwm": []})
+    today = datetime.now(timezone.utc).date().isoformat()
+    added = {"oh": [], "wwm": []}
+
+    for row in results:
+        game = row.get("game")
+        if game not in ("oh", "wwm") or not row.get("auto_publish"):
+            continue
+        if row.get("result") != "ok":
+            continue
+        known = {
+            str(item.get("code", "")).upper()
+            for item in published.get(game, [])
+        }
+        for candidate in row.get("candidate_codes", []):
+            code = str(candidate).strip().upper()
+            if not code or code in known:
+                continue
+            published.setdefault(game, []).append({
+                "code": code,
+                "status": "active",
+                "expires": "Not specified",
+                "checked": today,
+                "source": row.get("name", "Automated source monitor"),
+            })
+            known.add(code)
+            added[game].append(code)
+
+    if any(added.values()):
+        save_json(codes_path, published)
+
+    for row in results:
+        row["auto_published_codes"] = (
+            added.get(row.get("game"), [])
+            if row.get("auto_publish") and row.get("result") == "ok"
+            else []
         )
 
     save_json(STATE, state)
