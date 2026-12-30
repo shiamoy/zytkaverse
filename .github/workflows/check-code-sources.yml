@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name 'zytkaverse-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add monitor/source_state.json monitor/check_log.json
+          git add monitor/source_state.json monitor/check_log.json codes.json
           git diff --cached --quiet || git commit -m 'chore: update redeem source checks'
           git push
