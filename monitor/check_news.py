@@ -15,7 +15,7 @@ SOURCES = {
     "oh": "https://www.oncehuman.game/news/update/",
     "wwm": "https://www.wherewindsmeetgame.com/news/",
 }
-MAX_ITEMS = 60
+MAX_ITEMS = 40  # Keep the public feed focused on recent official posts
 
 class ListingParser(HTMLParser):
     def __init__(self):
