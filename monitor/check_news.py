@@ -1,0 +1,175 @@
+"""Fetch official game news listings and maintain JSON feeds for the update pages."""
+import json
+import os
+import re
+from datetime import datetime, timezone
+from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
+from urllib.request import Request, urlopen
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+HEADERS = {"User-Agent": "Mozilla/5.0 ZYTKAVERSE-NewsMonitor/1.0"}
+SOURCES = {
+    "oh": "https://www.oncehuman.game/news/update/",
+    "wwm": "https://www.wherewindsmeetgame.com/news/",
+}
+MAX_ITEMS = 60
+
+class ListingParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.current = None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag.lower() == "a" and attrs.get("href"):
+            self.current = {"href": attrs["href"], "text": ""}
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current["text"] += data
+    def handle_endtag(self, tag):
+        if tag.lower() == "a" and self.current is not None:
+            self.links.append(self.current)
+            self.current = None
+
+class MetaParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta = {}
+        self.title = False
+        self.title_text = ""
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "meta":
+            a = dict(attrs)
+            key = (a.get("property") or a.get("name") or "").lower()
+            if key and a.get("content"):
+                self.meta[key] = a["content"].strip()
+        if tag.lower() == "title":
+            self.title = True
+    def handle_data(self, data):
+        if self.title:
+            self.title_text += data
+    def handle_endtag(self, tag):
+        if tag.lower() == "title":
+            self.title = False
+
+def fetch(url):
+    req = Request(url, headers=HEADERS)
+    with urlopen(req, timeout=30) as response:
+        raw = response.read(3_000_000)
+        charset = response.headers.get_content_charset() or "utf-8"
+    return raw.decode(charset, errors="replace")
+
+def date_from(html, meta):
+    value = meta.get("article:published_time") or meta.get("date") or meta.get("pubdate") or ""
+    candidates = [value, html[:250000]]
+    patterns = [
+        (r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", "%Y-%m-%d"),
+        (r"(20\d{2})\.(\d{1,2})\.(\d{1,2})", "%Y-%m-%d"),
+    ]
+    for source in candidates:
+        for pattern, fmt in patterns:
+            m = re.search(pattern, source)
+            if m:
+                try:
+                    return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
+                except ValueError:
+                    pass
+        m = re.search(r"\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b", source)
+        if m:
+            try:
+                return datetime(int(m.group(3)), int(m.group(1)), int(m.group(2))).date().isoformat()
+            except ValueError:
+                pass
+    return ""
+
+def tag_for(title):
+    t = title.lower()
+    for words, label in [
+        (("patch", "fix", "optimization"), "PATCH NOTES"),
+        (("dev letter", "developer letter", "dev blog"), "DEVELOPER"),
+        (("event", "campaign", "celebration"), "EVENT"),
+        (("appearance", "outfit", "cosmetic"), "APPEARANCES"),
+        (("maintenance", "notice"), "NOTICE"),
+        (("update", "version"), "VERSION UPDATE"),
+    ]:
+        if any(w in t for w in words):
+            return label
+    return "OFFICIAL NEWS"
+
+def parse_game(game, listing_url):
+    html = fetch(listing_url)
+    parser = ListingParser()
+    parser.feed(html)
+    host = urlparse(listing_url).netloc
+    seen, items = set(), []
+    for link in parser.links:
+        title = re.sub(r"\s+", " ", unescape(link["text"])).strip()
+        url = urljoin(listing_url, link["href"])
+        p = urlparse(url)
+        if p.netloc != host or "/news/" not in p.path:
+            continue
+        if not title or len(title) < 8 or url in seen:
+            continue
+        if p.path.rstrip("/").endswith(("/news", "/news/update", "/news/official")):
+            continue
+        if any(x in p.path.lower() for x in ("/category/", "/tag/")):
+            continue
+        seen.add(url)
+        try:
+            detail = fetch(url)
+            meta_parser = MetaParser()
+            meta_parser.feed(detail)
+            title = meta_parser.meta.get("og:title") or meta_parser.title_text.strip() or title
+            title = re.sub(r"\s+", " ", unescape(title)).strip()
+            desc = (meta_parser.meta.get("description") or
+                    meta_parser.meta.get("og:description") or "").strip()
+            desc = re.sub(r"\s+", " ", unescape(desc))
+            published = date_from(detail, meta_parser.meta)
+            if not published:
+                continue
+            items.append({
+                "date": datetime.fromisoformat(published).strftime("%d %b %Y").upper(),
+                "published_at": published,
+                "tag": tag_for(title),
+                "title": title[:180],
+                "text": desc[:420] or "Open the official announcement for the full details.",
+                "url": url,
+                "source": "Official",
+            })
+        except Exception as exc:
+            print(f"{game} article skipped: {url}: {type(exc).__name__}: {exc}")
+        if len(items) >= MAX_ITEMS:
+            break
+    items.sort(key=lambda x: x["published_at"], reverse=True)
+    return items
+
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    for game, url in SOURCES.items():
+        path = os.path.join(DATA, f"{game}-news.json")
+        try:
+            fresh = parse_game(game, url)
+            old = []
+            try:
+                with open(path, encoding="utf-8") as f:
+                    old = json.load(f)
+            except (FileNotFoundError, json.JSONDecodeError):
+                pass
+            merged = {x.get("url"): x for x in old if x.get("url")}
+            for item in fresh:
+                merged[item["url"]] = item
+            result = sorted(merged.values(), key=lambda x: x.get("published_at", ""), reverse=True)[:MAX_ITEMS]
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            print(f"{game}: {len(fresh)} official items fetched; {len(result)} stored")
+        except Exception as exc:
+            print(f"{game}: feed check failed: {type(exc).__name__}: {exc}")
+            if not os.path.exists(path):
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump([], f)
+
+if __name__ == "__main__":
+    main()
