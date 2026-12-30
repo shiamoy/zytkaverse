@@ -193,7 +193,7 @@ main>header.is-scrolled{background:rgba(7,19,27,.84)!important;backdrop-filter:b
 <a class="social-link" href="https://discord.gg/CZt4q98v4x" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.4.7 13.4 1.1 17.3a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12ZM8.5 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a></nav><a class="donate" href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">♥ Support ZYTKA</a><div>ZYTKA · ONCE HUMAN</div></footer>
 </main>
 <script>
-const news = [
+let news = [
 {date:"28 DEC 2026",tag:"CUSTOM SERVERS",title:"December Custom Server Improvements",text:"The December update adds a new event system with configurable rules, schedules, rankings and rewards. Hosts also gain more control over enemy stats and drops, random effects, timed loot-crate respawns, server availability and player limits.",url:"https://www.oncehuman.game/news/devBlog/20261228/40781_1324194.html"},
 {date:"27 DEC 2026",tag:"PLAYSTATION",title:"PlayStation Login Issue Fixed",text:"The developer confirmed that the PlayStation login issue was fixed. Players are asked to download the latest patch and try logging in again. Compensation for affected players was also announced.",url:"https://www.oncehuman.game/news/update/20261227/40780_1324105.html"},
 {date:"26 DEC 2026",tag:"COMBAT BALANCE",title:"December Weapon & Mod Balance Adjustments",text:"The planned changes cover HAMR – Brahminy, MPS7 – Outer Space and ACS12 – Pyroclasm Starter. The HP threshold for the Slow and Steady shoe mod's additional damage bonus is also reduced from 90% to 70%.",url:"https://www.oncehuman.game/news/devBlog/20261225/40781_1324027.html"},
@@ -213,8 +213,8 @@ let currentPage=1;
 const list=document.getElementById("news-list");
 const pager=document.getElementById("pagination");
 const info=document.getElementById("page-info");
-const totalPages=Math.ceil(news.length/perPage);
-function render(){
+let totalPages=Math.ceil(news.length/perPage);
+function render(){totalPages=Math.max(1,Math.ceil(news.length/perPage));
  const start=(currentPage-1)*perPage;
  list.innerHTML="";
  news.slice(start,start+perPage).forEach(item=>{
@@ -235,6 +235,8 @@ function render(){
  info.textContent="Page "+currentPage+" of "+totalPages+" · Showing "+(start+1)+"–"+Math.min(start+perPage,news.length)+" of "+news.length+" official posts";
 }
 render();
+async function loadAutoNews(){try{const response=await fetch("/data/oh-news.json",{cache:"no-store"});if(!response.ok)return;const items=await response.json();if(Array.isArray(items)&&items.length){news=items;currentPage=1;render();}}catch(error){console.warn("Automatic news feed unavailable; showing built-in archive.",error)}}
+loadAutoNews();
 </script>
 <style id="zytka-donate-popup-style">
 #zytka-donate-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,12,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
