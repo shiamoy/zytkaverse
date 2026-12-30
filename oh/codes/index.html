@@ -192,6 +192,7 @@ main>header.is-scrolled{background:rgba(7,19,27,.84)!important;backdrop-filter:b
 <a class="social-link" href="https://discord.gg/CZt4q98v4x" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.3A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.4.7 13.4 1.1 17.3a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12ZM8.5 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg></a></nav><a class="donate" href="https://trakteer.id/zytkaverse" target="_blank" rel="noopener">♥ Support ZYTKA</a><div>ZYTKA · ONCE HUMAN</div></footer></main><script>
 let data=[];let currentPage=1;const key='zytkaverse-copied-oh';
 function done(){try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{return new Set()}}
+function copyText(value){const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();return ok}
 function isNew(addedAt){if(!addedAt)return false;const d=new Date(addedAt);if(Number.isNaN(d.getTime()))return false;const age=(new Date().setHours(0,0,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime())/86400000;return age>=0&&age<=3}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){
@@ -206,7 +207,7 @@ function render(){
  const c=done();
  document.getElementById('codes').innerHTML=visible.length?visible.map(x=>'<article class="card '+(c.has(x.code.toLowerCase())?'is-copied':'')+'">'+(isNew(x.added_at)?'<span class="new-badge">NEW</span>':'')+'<span class="pill status-pill '+(x.status==='expired'?'expired':'')+'">'+esc(x.status.toUpperCase())+'</span><div><div class="code">'+esc(x.code)+'</div><div class="meta"><span class="expiry">Exp: '+esc(x.expires||'Not specified')+'</span></div></div><button class="copy" data-code="'+esc(x.code)+'">'+(c.has(x.code.toLowerCase())?'✓ Copied':'Copy')+'</button></article>').join(''):'<div class="empty">No codes match this search.</div>';
  document.getElementById('pagination').innerHTML=totalPages>1?Array.from({length:totalPages},(_,i)=>'<button type="button" class="page-button '+(i+1===currentPage?'active':'')+'" data-page="'+(i+1)+'" aria-current="'+(i+1===currentPage?'page':'false')+'">'+(i+1)+'</button>').join(''):'';
- document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.code);const d=done();d.add(b.dataset.code.toLowerCase());localStorage.setItem(key,JSON.stringify([...d]));render()}catch{b.textContent='Copy failed'}});
+ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const value=b.dataset.code;if(copyText(value)){const d=done();d.add(value.toLowerCase());localStorage.setItem(key,JSON.stringify([...d]));render()}else{b.textContent='Copy failed'}});
 }
 fetch('../../codes.json').then(r=>r.json()).then(d=>{data=(d.oh||[]).filter(x=>String(x.code).toLowerCase()!=='zytka2027');render()}).catch(()=>document.getElementById('count').textContent='Could not load codes.');
 document.getElementById('search').oninput=()=>{currentPage=1;render()};
@@ -215,8 +216,8 @@ document.getElementById('page-size').onchange=()=>{currentPage=1;render()};
 document.getElementById('sort-order').onchange=()=>{currentPage=1;render()};
 document.getElementById('pagination').onclick=e=>{const b=e.target.closest('[data-page]');if(b){currentPage=Number(b.dataset.page);render();document.getElementById('codes-panel').scrollIntoView({behavior:'smooth',block:'start'})}};
 document.getElementById('reset-copied').onclick=()=>{localStorage.removeItem(key);render()};
-document.getElementById('creator-code-copy').onclick=async()=>{try{await navigator.clipboard.writeText('zytka2027');const b=document.getElementById('creator-code-copy');b.textContent='✓ Copied';setTimeout(()=>b.textContent='Copy',1600)}catch{document.getElementById('creator-code-copy').textContent='Copy failed'}};
-document.getElementById('recruitment-code-copy').onclick=async()=>{try{await navigator.clipboard.writeText('yq151898510');const b=document.getElementById('recruitment-code-copy');b.textContent='✓ Copied';setTimeout(()=>b.textContent='Copy',1600)}catch{document.getElementById('recruitment-code-copy').textContent='Copy failed'}};
+document.getElementById('creator-code-copy').onclick=()=>{const b=document.getElementById('creator-code-copy');b.textContent=copyText('zytka2027')?'✓ Copied':'Copy failed';setTimeout(()=>b.textContent='Copy',1600)};
+document.getElementById('recruitment-code-copy').onclick=()=>{const b=document.getElementById('recruitment-code-copy');b.textContent=copyText('yq151898510')?'✓ Copied':'Copy failed';setTimeout(()=>b.textContent='Copy',1600)};
 </script><script type="module" src="/community.js"></script><style id="zytka-donate-popup-style">
 #zytka-donate-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,12,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 #zytka-donate-overlay.is-visible{display:flex}
