@@ -25,26 +25,66 @@ jobs:
 
       - name: Read redeem-code sources
         id: sources
-        run: python monitor/check_sources.py
+        shell: bash
+        run: |
+          set +e
+          python monitor/check_sources.py > sources.log 2>&1
+          status=$?
+          cat sources.log
+          if [ "$status" -ne 0 ]; then
+            {
+              echo 'error<<ZYTKA_ERROR'
+              tail -n 8 sources.log
+              echo 'ZYTKA_ERROR'
+            } >> "$GITHUB_OUTPUT"
+            exit "$status"
+          fi
 
       - name: Process official news feeds
         id: news
-        run: python monitor/check_news.py
+        shell: bash
+        run: |
+          set +e
+          python monitor/check_news.py > news.log 2>&1
+          status=$?
+          cat news.log
+          if [ "$status" -ne 0 ]; then
+            {
+              echo 'error<<ZYTKA_ERROR'
+              tail -n 8 news.log
+              echo 'ZYTKA_ERROR'
+            } >> "$GITHUB_OUTPUT"
+            exit "$status"
+          fi
 
       - name: Save refreshed data
         id: commit
         if: success()
+        shell: bash
         run: |
-          git config user.name 'zytkaverse-bot'
-          git config user.email 'actions@users.noreply.github.com'
-          git add monitor/source_state.json monitor/check_log.json codes.json data/oh-news.json data/wwm-news.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'chore: update game codes and official news'
-            git pull --rebase origin main
-            git push
-            echo "result=updated" >> "$GITHUB_OUTPUT"
-          else
-            echo "result=no_changes" >> "$GITHUB_OUTPUT"
+          set +e
+          {
+            git config user.name 'zytkaverse-bot'
+            git config user.email 'actions@users.noreply.github.com'
+            git add monitor/source_state.json monitor/check_log.json codes.json data/oh-news.json data/wwm-news.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'chore: update game codes and official news'
+              git pull --rebase origin main
+              git push
+              echo "result=updated" >> "$GITHUB_OUTPUT"
+            else
+              echo "result=no_changes" >> "$GITHUB_OUTPUT"
+            fi
+          } > commit.log 2>&1
+          status=$?
+          cat commit.log
+          if [ "$status" -ne 0 ]; then
+            {
+              echo 'error<<ZYTKA_ERROR'
+              tail -n 8 commit.log
+              echo 'ZYTKA_ERROR'
+            } >> "$GITHUB_OUTPUT"
+            exit "$status"
           fi
 
       - name: Send private Discord monitor report
@@ -52,40 +92,63 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_MONITOR_WEBHOOK }}
           SOURCES_STATUS: ${{ steps.sources.outcome }}
+          SOURCES_ERROR: ${{ steps.sources.outputs.error }}
           NEWS_STATUS: ${{ steps.news.outcome }}
+          NEWS_ERROR: ${{ steps.news.outputs.error }}
           COMMIT_STATUS: ${{ steps.commit.outcome }}
+          COMMIT_ERROR: ${{ steps.commit.outputs.error }}
           COMMIT_RESULT: ${{ steps.commit.outputs.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_NUMBER: ${{ github.run_number }}
+        shell: bash
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
             echo "::error::DISCORD_MONITOR_WEBHOOK secret is missing."
             exit 1
           fi
 
-          case "$SOURCES_STATUS" in
-            success) SOURCE_LABEL="SUCCESS" ;;
-            *) SOURCE_LABEL="FAILED / NOT COMPLETED" ;;
-          esac
-          case "$NEWS_STATUS" in
-            success) NEWS_LABEL="SUCCESS" ;;
-            *) NEWS_LABEL="FAILED / NOT COMPLETED" ;;
-          esac
-          case "$COMMIT_STATUS" in
-            success)
-              if [ "$COMMIT_RESULT" = "updated" ]; then
-                DATA_LABEL="SUCCESS — repository data pushed"
-              else
-                DATA_LABEL="SUCCESS — no changes to push"
-              fi
-              ;;
-            *) DATA_LABEL="FAILED / NOT COMPLETED" ;;
-          esac
+          if [ "$SOURCES_STATUS" = "success" ]; then
+            SOURCE_LABEL="SUCCESS"
+          else
+            SOURCE_LABEL="FAILED / NOT COMPLETED"
+          fi
+          if [ "$NEWS_STATUS" = "success" ]; then
+            NEWS_LABEL="SUCCESS"
+          else
+            NEWS_LABEL="FAILED / NOT COMPLETED"
+          fi
+          if [ "$COMMIT_STATUS" = "success" ]; then
+            if [ "$COMMIT_RESULT" = "updated" ]; then
+              DATA_LABEL="SUCCESS — repository data pushed"
+            else
+              DATA_LABEL="SUCCESS — no changes to push"
+            fi
+          else
+            DATA_LABEL="FAILED / NOT COMPLETED"
+          fi
 
           MESSAGE="ZYTKAVERSE WEBSITE MONITOR — Run #${RUN_NUMBER}
           Redeem-code source reading: ${SOURCE_LABEL}
           Official news processing: ${NEWS_LABEL}
-          Repository data save: ${DATA_LABEL}
+          Repository data save: ${DATA_LABEL}"
+
+          if [ -n "$SOURCES_ERROR" ]; then
+            MESSAGE="$MESSAGE
+          Redeem-code error:
+          $SOURCES_ERROR"
+          fi
+          if [ -n "$NEWS_ERROR" ]; then
+            MESSAGE="$MESSAGE
+          News error:
+          $NEWS_ERROR"
+          fi
+          if [ -n "$COMMIT_ERROR" ]; then
+            MESSAGE="$MESSAGE
+          Repository save error:
+          $COMMIT_ERROR"
+          fi
+
+          MESSAGE="$MESSAGE
           Cloudflare deployment: NOT VERIFIED — no deployment step is part of this workflow.
           Details: ${RUN_URL}"
 
