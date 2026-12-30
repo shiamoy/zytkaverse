@@ -71,8 +71,9 @@ def date_from(html, meta, url=""):
         except ValueError:
             pass
     value = meta.get("article:published_time") or meta.get("datePublished") or meta.get("date") or meta.get("pubdate") or ""
+    # Some official WWM pages expose publication dates in visible page text, not metadata.
     for pattern in (r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", r"(20\d{2})\.(\d{1,2})\.(\d{1,2})"):
-        m = re.search(pattern, value)
+        m = re.search(pattern, value) or re.search(pattern, html)
         if m:
             try:
                 return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
@@ -133,7 +134,11 @@ def parse_game(game, listing_url):
             if desc and any(s in desc.lower() for s in ("strange worlds survival game", "browse official", "news & updates")):
                 desc = ""
             published = date_from(detail, meta_parser.meta, url)
-            if not published or published > datetime.now(timezone.utc).date().isoformat():
+            today = datetime.now(timezone.utc).date()
+            if not published or published > today.isoformat():
+                continue
+            from datetime import timedelta
+            if datetime.fromisoformat(published).date() < today - timedelta(days=30):
                 continue
             items.append({
                 "date": datetime.fromisoformat(published).strftime("%d %b %Y").upper(),
