@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import sys
 from datetime import datetime, timezone, timedelta
 from html import unescape
 from html.parser import HTMLParser
@@ -166,6 +167,7 @@ def parse_game(game, listing_url):
 
 def main():
     os.makedirs(DATA, exist_ok=True)
+    failures = []
     for game, url in SOURCES.items():
         path = os.path.join(DATA, f"{game}-news.json")
         try:
@@ -201,10 +203,16 @@ def main():
                 json.dump(result, f, ensure_ascii=False, indent=2)
             print(f"{game}: {len(fresh)} fetched; {len(result)} stored in rolling 30-day feed")
         except Exception as exc:
-            print(f"{game}: feed check failed: {type(exc).__name__}: {exc}")
+            message = f"{type(exc).__name__}: {exc}"
+            failures.append(f"{game}: {message}")
+            print(f"{game}: feed check failed: {message}")
             if not os.path.exists(path):
                 with open(path, "w", encoding="utf-8") as f:
                     json.dump([], f)
+    if failures:
+        print("News processing failed: " + "; ".join(failures))
+        sys.exit(1)
+    print("Official news feeds processed successfully for both games.")
 
 if __name__ == "__main__":
     main()
