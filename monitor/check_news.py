@@ -156,16 +156,9 @@ def main():
         path = os.path.join(DATA, f"{game}-news.json")
         try:
             fresh = parse_game(game, url)
-            old = []
-            try:
-                with open(path, encoding="utf-8") as f:
-                    old = json.load(f)
-            except (FileNotFoundError, json.JSONDecodeError):
-                pass
-            merged = {x.get("url"): x for x in old if x.get("url")}
-            for item in fresh:
-                merged[item["url"]] = item
-            result = sorted(merged.values(), key=lambda x: x.get("published_at", ""), reverse=True)[:MAX_ITEMS]
+            # Replace the snapshot on a successful fetch so stale or malformed
+            # cards from earlier parser versions cannot survive indefinitely.
+            result = fresh[:MAX_ITEMS]
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
             print(f"{game}: {len(fresh)} official items fetched; {len(result)} stored")
