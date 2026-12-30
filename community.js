@@ -3,7 +3,7 @@ const supabase = createClient("https://pqnhvltjmtibeqkxsvhx.supabase.co", "sb_pu
 const game = location.pathname.startsWith("/wwm") ? "wwm" : "oh";
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentUser = null;
+let currentUser = null;\nlet pendingEmail = "";
 function message(s, bad=false){$("community-message").textContent=s;$("community-message").style.color=bad?"#ff9b9b":"#9fe8c1";}
 function code(){return $("community-code").value;}
 async function refresh(){
@@ -30,8 +30,18 @@ async function load(){
 }
 async function emailLogin(){
  const email=$("community-email").value.trim();if(!email)return message("Enter your email address first.",true);
- const r=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
- message(r.error?r.error.message:"Magic link sent. Check your email inbox.",!!r.error);
+ const r=await supabase.auth.signInWithOtp({email});
+ if(r.error)return message(r.error.message,true);
+ pendingEmail=email;$("community-token").hidden=false;$("community-email-verify").hidden=false;$("community-token").focus();
+ message("A 6-digit verification code was sent. Check your email inbox.");
+}
+async function verifyEmailCode(){
+ const token=$("community-token").value.trim();
+ if(!pendingEmail)return message("Request a code first.",true);
+ if(!/^\\d{6}$/.test(token))return message("Enter the 6-digit code from your email.",true);
+ const r=await supabase.auth.verifyOtp({email:pendingEmail,token,type:"email"});
+ if(r.error)return message(r.error.message,true);
+ message("Signed in successfully.");
 }
 async function googleLogin(){
  const r=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});
@@ -51,7 +61,7 @@ async function feedback(status){
  message("Feedback recorded. It does not automatically change the code's official status.");await load();
 }
 $("community-code").addEventListener("change",load);
-$("community-email-send").addEventListener("click",emailLogin);
+$("community-email-send").addEventListener("click",emailLogin);\n$("community-email-verify").addEventListener("click",verifyEmailCode);
 $("community-google").addEventListener("click",googleLogin);
 $("community-comment-send").addEventListener("click",comment);
 document.querySelectorAll("[data-feedback]").forEach(b=>b.addEventListener("click",()=>feedback(b.dataset.feedback)));
