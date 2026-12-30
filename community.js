@@ -33,12 +33,12 @@ async function emailLogin(){
  const r=await supabase.auth.signInWithOtp({email});
  if(r.error)return message(r.error.message,true);
  pendingEmail=email;$("community-token").hidden=false;$("community-email-verify").hidden=false;$("community-token").focus();
- message("An 8-digit verification code was sent. Check your email inbox.");
+ message("A 6-digit verification code was sent. Check your email inbox.");
 }
 async function verifyEmailCode(){
  const token=$("community-token").value.trim();
  if(!pendingEmail)return message("Request a code first.",true);
- if(!/^\d{8}$/.test(token))return message("Enter the 8-digit code from your email.",true);
+ if(!/^\d{6}$/.test(token))return message("Enter the 6-digit code from your email.",true);
  const r=await supabase.auth.verifyOtp({email:pendingEmail,token,type:"email"});
  if(r.error)return message(r.error.message,true);
  message("Signed in successfully.");
