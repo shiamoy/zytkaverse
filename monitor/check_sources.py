@@ -298,6 +298,7 @@ def main():
                 "status": "active",
                 "expires": "Not specified",
                 "checked": today,
+                "added_at": datetime.now(timezone.utc).isoformat(),
                 "source": row.get("name", "Automated source monitor"),
             })
             known.add(code)
