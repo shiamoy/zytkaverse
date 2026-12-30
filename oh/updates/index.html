@@ -214,7 +214,7 @@ const list=document.getElementById("news-list");
 const pager=document.getElementById("pagination");
 const info=document.getElementById("page-info");
 let totalPages=Math.ceil(news.length/perPage);
-function render(){totalPages=Math.max(1,Math.ceil(news.length/perPage));
+function render(){const seenNews=new Set();news=news.filter(item=>{const key=String(item.title||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();const url=String(item.url||"").split("?")[0].replace(/\/$/,"");const fingerprint=key||url;if(!fingerprint||seenNews.has(fingerprint))return false;seenNews.add(fingerprint);return true});totalPages=Math.max(1,Math.ceil(news.length/perPage));
  const start=(currentPage-1)*perPage;
  list.innerHTML="";
  news.slice(start,start+perPage).forEach(item=>{
