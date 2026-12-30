@@ -1,4 +1,7 @@
 name: Check redeem-code sources
+concurrency:
+  group: zytkaverse-content-refresh
+  cancel-in-progress: false
 on:
   workflow_dispatch:
   schedule:
@@ -29,4 +32,5 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git add monitor/source_state.json monitor/check_log.json codes.json data/oh-news.json data/wwm-news.json
           git diff --cached --quiet || git commit -m 'chore: update redeem source checks'
+          git pull --rebase origin main
           git push
