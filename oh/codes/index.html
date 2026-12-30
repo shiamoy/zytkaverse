@@ -209,7 +209,8 @@ function render(){
  document.getElementById('pagination').innerHTML=totalPages>1?Array.from({length:totalPages},(_,i)=>'<button type="button" class="page-button '+(i+1===currentPage?'active':'')+'" data-page="'+(i+1)+'" aria-current="'+(i+1===currentPage?'page':'false')+'">'+(i+1)+'</button>').join(''):'';
  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const value=b.dataset.code;if(copyText(value)){const d=done();d.add(value.toLowerCase());localStorage.setItem(key,JSON.stringify([...d]));render()}else{b.textContent='Copy failed'}});
 }
-fetch('../../codes.json').then(r=>r.json()).then(d=>{data=(d.oh||[]).filter(x=>String(x.code).toLowerCase()!=='zytka2027');render()}).catch(()=>document.getElementById('count').textContent='Could not load codes.');
+function loadCodes(){fetch('../../codes.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{data=(d.oh||[]).filter(x=>String(x.code).toLowerCase()!=='zytka2027');render()}).catch(()=>{if(!data.length)document.getElementById('count').textContent='Could not load codes.'})}
+loadCodes();setInterval(loadCodes,300000);
 document.getElementById('search').oninput=()=>{currentPage=1;render()};
 document.getElementById('status').onchange=()=>{currentPage=1;render()};
 document.getElementById('page-size').onchange=()=>{currentPage=1;render()};
