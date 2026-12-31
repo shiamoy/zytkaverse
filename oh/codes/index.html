@@ -193,7 +193,7 @@ main>header.is-scrolled{background:rgba(7,19,27,.84)!important;backdrop-filter:b
 let data=[];let currentPage=1;const key='zytkaverse-copied-oh';
 function done(){try{return new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{return new Set()}}
 function copyText(value){const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();return ok}
-function isNew(addedAt){if(!addedAt)return false;const d=new Date(addedAt);if(Number.isNaN(d.getTime()))return false;const age=(new Date().setHours(0,0,0,0)-new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime())/86400000;return age>=0&&age<=3}
+function isNew(addedAt){if(!addedAt)return false;const time=new Date(addedAt).getTime();if(Number.isNaN(time))return false;const age=Date.now()-time;return age>=0&&age<=48*60*60*1000}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function formatDate(value){if(!value)return 'Not recorded';const d=new Date(value);if(Number.isNaN(d.getTime()))return 'Not recorded';return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(d)}
 function render(){
