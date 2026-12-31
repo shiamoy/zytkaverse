@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T12:34:54.941841+00:00",
+  "checked_at": "2026-12-31T13:10:17.824843+00:00",
   "sources": [
     {
       "game": "wwm",
@@ -7,16 +7,22 @@
       "url": "https://raellen.github.io/wherewindsmeet-coupon/",
       "role": "community_tracker",
       "auto_publish": true,
-      "checked_at": "2026-12-31T12:34:41.456129+00:00",
+      "checked_at": "2026-12-31T13:10:14.201443+00:00",
       "result": "ok",
       "candidate_codes": [
-        "JTW8MRWJHK"
+        "JRDKYYWFKE",
+        "PDY8DTK6HR",
+        "WWM2027NY"
       ],
-      "content_hash": "87da060e67c80515cec9c7c4afc75d5e1bdb843d5a906130d29e120e66de9c4f",
-      "changed": false,
+      "content_hash": "7e228bb6205d3bbe6d8422ce853225a235ad7d970b37d30196ee20cb520c62fd",
+      "changed": true,
       "candidate_status": "unverified",
-      "note": "Latest detected tracker entry: 12/30. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
-      "auto_published_codes": []
+      "note": "Latest detected tracker entry: 12/31. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
+      "auto_published_codes": [
+        "JRDKYYWFKE",
+        "PDY8DTK6HR",
+        "WWM2027NY"
+      ]
     },
     {
       "game": "wwm",
@@ -24,10 +30,10 @@
       "url": "https://wherewindsmeet.org/guides/codes",
       "role": "community_code_guide",
       "auto_publish": false,
-      "checked_at": "2026-12-31T12:34:41.677000+00:00",
+      "checked_at": "2026-12-31T13:10:14.464343+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "99a2a52d884e4ffa8a3caeea6edb0f9b651434b517279d2a807d515b55e0f831",
+      "content_hash": "3b3b586bd4d1757a4f31f1faebf6fdf12535c2f123450a2430b2cd2205d4953f",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -39,10 +45,10 @@
       "url": "https://www.youtube.com/watch?v=uZxAiDM7Tyc",
       "role": "official_announcement",
       "auto_publish": false,
-      "checked_at": "2026-12-31T12:34:41.797340+00:00",
+      "checked_at": "2026-12-31T13:10:14.638130+00:00",
       "result": "ok",
       "candidate_codes": [],
-      "content_hash": "8c850688ad24685b3c0e62fd5824c5921d8e9417a826883a5b8df4ef1cb0cdf5",
+      "content_hash": "fa610989594e576649ec55e06b4cefd9ab390fba4b5cbdced54ae1e39478af85",
       "changed": true,
       "candidate_status": "unverified",
       "note": "Explicit code-label detection. Candidates are not verified. Manual verification is required. Nothing is automatically published.",
@@ -54,7 +60,7 @@
       "url": "https://kupon.kr/en/games/once-human",
       "role": "community_tracker_with_official_verification_labels",
       "auto_publish": true,
-      "checked_at": "2026-12-31T12:34:42.373324+00:00",
+      "checked_at": "2026-12-31T13:10:15.163842+00:00",
       "result": "ok",
       "candidate_codes": [
         "2026SFOH",
@@ -62,7 +68,7 @@
         "OH25XMAS"
       ],
       "content_hash": "c56262825ec63c2110b705b28582d1da9099f9aaa72e4cf3e47b10d9b63c03e0",
-      "changed": true,
+      "changed": false,
       "candidate_status": "unverified",
       "note": "Kupon Global Active codes section (official-page checked label). Candidates are not verified. Manual verification is required. Nothing is automatically published.",
       "auto_published_codes": []
@@ -73,7 +79,7 @@
       "url": "https://www.oncehuman.game/news/update/",
       "role": "official_news_code_discovery",
       "auto_publish": false,
-      "checked_at": "2026-12-31T12:34:54.164061+00:00",
+      "checked_at": "2026-12-31T13:10:16.956982+00:00",
       "result": "ok",
       "candidate_codes": [],
       "content_hash": "f60c9b380fe571e042bc468ff355aed18d1f1b88869891b22f283267db335d4e",
@@ -88,7 +94,7 @@
       "url": "https://www.wherewindsmeetgame.com/news/",
       "role": "official_news_code_discovery",
       "auto_publish": false,
-      "checked_at": "2026-12-31T12:34:54.686247+00:00",
+      "checked_at": "2026-12-31T13:10:17.499124+00:00",
       "result": "ok",
       "candidate_codes": [],
       "content_hash": "9637f43a1d1883de90a50a8532aa797b0117d8e809a22e23b7bcb5fe2002d80f",
@@ -104,7 +110,7 @@
       "channel_id": "1439165026828292227",
       "role": "community_discord",
       "auto_publish": true,
-      "checked_at": "2026-12-31T12:34:54.941459+00:00",
+      "checked_at": "2026-12-31T13:10:17.823947+00:00",
       "result": "skipped",
       "candidate_codes": [],
       "note": "DISCORD_BOT_TOKEN secret is not configured; Discord source was not read.",
