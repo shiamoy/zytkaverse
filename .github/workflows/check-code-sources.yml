@@ -88,7 +88,7 @@ jobs:
           fi
 
       - name: Publish newly added redeem codes to Discord
-        if: success() && (steps.commit.outputs.result == 'updated' || github.event.head_commit.message == 'chore: sync all existing codes to Discord')
+        if: ${{ success() && (steps.commit.outputs.result == 'updated' || github.event.head_commit.message == 'chore: sync all existing codes to Discord') }}
         env:
           SYNC_ALL_CODES: ${{ github.event_name == 'push' && github.event.head_commit.message == 'chore: sync all existing codes to Discord' && 'true' || 'false' }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -150,7 +150,7 @@ jobs:
               chunks = []
               chunk = ""
               for line in lines:
-                  candidate = line if not chunk else chunk + "\\n" + line
+                  candidate = line if not chunk else chunk + "\n" + line
                   if len(candidate) > 1850 and chunk:
                       chunks.append(chunk)
                       chunk = line
