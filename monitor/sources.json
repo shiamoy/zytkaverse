@@ -42,14 +42,6 @@
       "url": "https://www.wherewindsmeetgame.com/news/",
       "role": "official_news_code_discovery",
       "auto_publish": false
-    },
-    {
-      "game": "wwm",
-      "name": "WWM Discord Community Code Channel",
-      "type": "discord",
-      "channel_id": "1439165026828292227",
-      "role": "community_discord",
-      "auto_publish": true
     }
   ]
 }
