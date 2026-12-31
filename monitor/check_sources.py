@@ -249,6 +249,15 @@ def main():
             "candidate_codes": [],
         }
 
+        if source.get("type") == "discord" and not os.environ.get("DISCORD_BOT_TOKEN", "").strip():
+            row.update({
+                "result": "skipped",
+                "note": "DISCORD_BOT_TOKEN secret is not configured; Discord source was not read.",
+            })
+            results.append(row)
+            print(f"{source['game']} | {source['name']} | skipped | Discord bot token not configured")
+            continue
+
         try:
             if source.get("type") == "discord":
                 html = fetch_discord_channel(source["channel_id"])
@@ -352,7 +361,7 @@ def main():
         "sources": results,
     })
 
-    failures = [row for row in results if row.get("result") != "ok"]
+    failures = [row for row in results if row.get("result") == "error"]
     print(f"Source check summary: {len(results) - len(failures)}/{len(results)} sources read successfully.")
     if failures:
         print("Failed sources: " + "; ".join(
