@@ -93,6 +93,33 @@ def fetch(url):
     return raw.decode(charset, errors="replace")
 
 
+def fetch_discord_channel(channel_id):
+    """Read recent messages from a configured Discord channel using a bot token."""
+    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("DISCORD_BOT_TOKEN secret is not configured")
+
+    url = f"https://discord.com/api/v10/channels/{channel_id}/messages?limit=100"
+    request = Request(url, headers={
+        "Authorization": f"Bot {token}",
+        "User-Agent": "ZYTKAVERSE-CodeMonitor/1.0",
+    })
+    with urlopen(request, timeout=25) as response:
+        messages = json.loads(response.read(2_000_000).decode("utf-8"))
+
+    if not isinstance(messages, list):
+        raise RuntimeError("Discord API returned an unexpected response")
+
+    parts = []
+    for message in messages:
+        parts.append(str(message.get("content", "")))
+        for embed in message.get("embeds", []):
+            parts.extend([str(embed.get("title", "")), str(embed.get("description", ""))])
+            for field in embed.get("fields", []):
+                parts.extend([str(field.get("name", "")), str(field.get("value", ""))])
+    return "\\n".join(parts)
+
+
 def extract_text(html):
     parser = TextExtractor()
     parser.feed(html)
@@ -223,9 +250,12 @@ def main():
         }
 
         try:
-            html = fetch(source["url"])
+            if source.get("type") == "discord":
+                html = fetch_discord_channel(source["channel_id"])
+            else:
+                html = fetch(source["url"])
 
-            # Hash the complete page, including JavaScript data.
+            # Hash the complete source payload, including Discord messages.
             digest = hashlib.sha256(
                 html.encode("utf-8")
             ).hexdigest()
