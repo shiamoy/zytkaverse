@@ -88,8 +88,9 @@ jobs:
           fi
 
       - name: Publish newly added redeem codes to Discord
-        if: success() && steps.commit.outputs.result == 'updated'
+        if: success() && (steps.commit.outputs.result == 'updated' || github.event.head_commit.message == 'chore: sync all existing codes to Discord')
         env:
+          SYNC_ALL_CODES: ${{ github.event_name == 'push' && github.event.head_commit.message == 'chore: sync all existing codes to Discord' && 'true' || 'false' }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           OH_CHANNEL_ID: '1587845155233206374'
           WWM_CHANNEL_ID: '1587845178222452858'
@@ -106,9 +107,12 @@ jobs:
           if not token:
               raise SystemExit("DISCORD_BOT_TOKEN secret is missing.")
 
-          previous = json.loads(subprocess.check_output(
-              ["git", "show", "HEAD^:codes.json"], text=True
-          ))
+          sync_all = os.environ.get("SYNC_ALL_CODES", "false").lower() == "true"
+          previous = {}
+          if not sync_all:
+              previous = json.loads(subprocess.check_output(
+                  ["git", "show", "HEAD^:codes.json"], text=True
+              ))
           current = json.load(open("codes.json", encoding="utf-8"))
 
           channels = {
@@ -123,39 +127,57 @@ jobs:
               }
               new_items = [
                   item for item in current.get(game, [])
-                  if str(item.get("code", "")).strip().upper()
-                  and str(item.get("code", "")).strip().upper() not in old_codes
+                  if str(item.get("code", "")).strip()
+                  and str(item.get("status", "active")).lower() == "active"
+                  and (
+                      sync_all
+                      or str(item.get("code", "")).strip().upper() not in old_codes
+                  )
               ]
               if not new_items:
-                  print(f"{game}: no newly published codes.")
+                  print(f"{game}: no codes to publish.")
                   continue
 
-              title = "🎁 **NEW ONCE HUMAN REDEEM CODE(S)**" if game == "oh" else "🎁 **NEW WHERE WINDS MEET REDEEM CODE(S)**"
-              lines = [title, ""]
+              title = "🎁 **ONCE HUMAN — ALL ACTIVE REDEEM CODES**" if game == "oh" else "🎁 **WHERE WINDS MEET — ALL ACTIVE REDEEM CODES**"
+              lines = [title, "Current active codes from the ZYTKAVERSE website:", ""]
               for item in new_items:
                   code = str(item.get("code", "")).strip()
                   expiry = item.get("expires", "Not specified")
-                  lines.append(f"• `{code}`")
-                  lines.append(f"  Expires: {expiry or 'Not specified'}")
+                  lines.append(f"• `{code}` — Expires: {expiry or 'Not specified'}")
               lines.extend(["", "🌐 https://zytkaverse.pages.dev/"])
 
-              payload = json.dumps({"content": "\n".join(lines)}).encode()
-              request = urllib.request.Request(
-                  f"https://discord.com/api/v10/channels/{channel_id}/messages",
-                  data=payload,
-                  headers={
-                      "Authorization": f"Bot {token}",
-                      "Content-Type": "application/json",
-                      "User-Agent": "ZYTKAVERSE-CodePublisher/1.0",
-                  },
-                  method="POST",
-              )
-              try:
-                  with urllib.request.urlopen(request, timeout=25) as response:
-                      print(f"{game}: Discord message sent (HTTP {response.status}).")
-              except urllib.error.HTTPError as error:
-                  detail = error.read().decode("utf-8", errors="replace")
-                  raise SystemExit(f"{game}: Discord API failed ({error.code}): {detail}")
+              # Discord message content is limited to 2,000 characters.
+              chunks = []
+              chunk = ""
+              for line in lines:
+                  candidate = line if not chunk else chunk + "\\n" + line
+                  if len(candidate) > 1850 and chunk:
+                      chunks.append(chunk)
+                      chunk = line
+                  else:
+                      chunk = candidate
+              if chunk:
+                  chunks.append(chunk)
+
+              for index, content in enumerate(chunks, start=1):
+                  payload = json.dumps({"content": content}).encode()
+                  request = urllib.request.Request(
+                      f"https://discord.com/api/v10/channels/{channel_id}/messages",
+                      data=payload,
+                      headers={
+                          "Authorization": f"Bot {token}",
+                          "Content-Type": "application/json",
+                          "User-Agent": "ZYTKAVERSE-CodePublisher/1.0",
+                      },
+                      method="POST",
+                  )
+                  try:
+                      with urllib.request.urlopen(request, timeout=25) as response:
+                          print(f"{game}: message {index}/{len(chunks)} sent (HTTP {response.status}).")
+                  except urllib.error.HTTPError as error:
+                      detail = error.read().decode("utf-8", errors="replace")
+                      raise SystemExit(f"{game}: Discord API failed ({error.code}): {detail}")
+              print(f"{game}: published {len(new_items)} active code(s) in {len(chunks)} message(s).")
           PY
 
       - name: Send private Discord monitor report
