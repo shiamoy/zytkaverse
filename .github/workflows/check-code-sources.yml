@@ -87,6 +87,77 @@ jobs:
             exit "$status"
           fi
 
+      - name: Publish newly added redeem codes to Discord
+        if: success() && steps.commit.outputs.result == 'updated'
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          OH_CHANNEL_ID: '1587845155233206374'
+          WWM_CHANNEL_ID: '1587845178222452858'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+          if not token:
+              raise SystemExit("DISCORD_BOT_TOKEN secret is missing.")
+
+          previous = json.loads(subprocess.check_output(
+              ["git", "show", "HEAD^:codes.json"], text=True
+          ))
+          current = json.load(open("codes.json", encoding="utf-8"))
+
+          channels = {
+              "oh": os.environ["OH_CHANNEL_ID"],
+              "wwm": os.environ["WWM_CHANNEL_ID"],
+          }
+
+          for game, channel_id in channels.items():
+              old_codes = {
+                  str(item.get("code", "")).strip().upper()
+                  for item in previous.get(game, [])
+              }
+              new_items = [
+                  item for item in current.get(game, [])
+                  if str(item.get("code", "")).strip().upper()
+                  and str(item.get("code", "")).strip().upper() not in old_codes
+              ]
+              if not new_items:
+                  print(f"{game}: no newly published codes.")
+                  continue
+
+              title = "🎁 **NEW ONCE HUMAN REDEEM CODE(S)**" if game == "oh" else "🎁 **NEW WHERE WINDS MEET REDEEM CODE(S)**"
+              lines = [title, ""]
+              for item in new_items:
+                  code = str(item.get("code", "")).strip()
+                  expiry = item.get("expires", "Not specified")
+                  lines.append(f"• `{code}`")
+                  lines.append(f"  Expires: {expiry or 'Not specified'}")
+              lines.extend(["", "🌐 https://zytkaverse.pages.dev/"])
+
+              payload = json.dumps({"content": "\n".join(lines)}).encode()
+              request = urllib.request.Request(
+                  f"https://discord.com/api/v10/channels/{channel_id}/messages",
+                  data=payload,
+                  headers={
+                      "Authorization": f"Bot {token}",
+                      "Content-Type": "application/json",
+                      "User-Agent": "ZYTKAVERSE-CodePublisher/1.0",
+                  },
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      print(f"{game}: Discord message sent (HTTP {response.status}).")
+              except urllib.error.HTTPError as error:
+                  detail = error.read().decode("utf-8", errors="replace")
+                  raise SystemExit(f"{game}: Discord API failed ({error.code}): {detail}")
+          PY
+
       - name: Send private Discord monitor report
         if: always()
         env:
