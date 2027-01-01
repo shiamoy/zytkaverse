@@ -1456,6 +1456,41 @@
       "status": "active",
       "expires": "Not specified",
       "source": "User-provided active code list"
+    },
+    {
+      "code": "RSHYHQHCA7H",
+      "status": "active",
+      "expires": "Limited",
+      "source": "User-provided (Twitch VOD)",
+      "added_at": "2027-01-02T00:00:00+07:00"
+    },
+    {
+      "code": "XMJACT6JKA",
+      "status": "active",
+      "expires": "Not specified",
+      "source": "User-provided",
+      "added_at": "2027-01-02T00:00:00+07:00"
+    },
+    {
+      "code": "WF6C3PCRYM",
+      "status": "active",
+      "expires": "Not specified",
+      "source": "User-provided",
+      "added_at": "2027-01-02T00:00:00+07:00"
+    },
+    {
+      "code": "PYTWMCRYW8",
+      "status": "active",
+      "expires": "Not specified",
+      "source": "User-provided",
+      "added_at": "2027-01-02T00:00:00+07:00"
+    },
+    {
+      "code": "MW7FNCQX8Y",
+      "status": "active",
+      "expires": "Not specified",
+      "source": "User-provided",
+      "added_at": "2027-01-02T00:00:00+07:00"
     }
   ]
 }
