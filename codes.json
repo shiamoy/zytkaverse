@@ -85,20 +85,6 @@
       "source": "RaidRig Dec 28 active list"
     },
     {
-      "code": "youbangkr11",
-      "status": "active",
-      "expires": "Not specified",
-      "checked": "2026-12-29",
-      "source": "AZZEL83"
-    },
-    {
-      "code": "yubaekkr11",
-      "status": "active",
-      "expires": "Not specified",
-      "checked": "2026-12-29",
-      "source": "AZZEL83"
-    },
-    {
       "code": "CONSOLEJP01",
       "status": "active",
       "expires": "Not specified",
@@ -155,6 +141,14 @@
       "checked": "2026-12-30",
       "source": "Kupon Once Human code directory",
       "added_at": "2026-12-30T00:00:00+07:00"
+    },
+    {
+      "code": "BLD9R4N8",
+      "status": "active",
+      "expires": "Not specified",
+      "checked": "2027-01-02",
+      "source": "User-provided screenshot",
+      "added_at": "2027-01-02T10:47:00+07:00"
     }
   ],
   "wwm": [
